@@ -139,7 +139,7 @@ export default function InsurerManagementPage() {
   const activeInsurers = insurers.filter(i => (i.status || 'active') === 'active').length;
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Insurer Management"
         description="Manage insurer configurations, policies, and claim settings"
@@ -181,7 +181,7 @@ export default function InsurerManagementPage() {
               className={cn(
                 'px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200',
                 statusFilter === status
-                  ? 'bg-accent-teal/20 text-accent-teal border border-accent-teal/30'
+                  ? 'bg-accent-teal/20 text-accent-teal border border-accent-teal/30 shadow-[0_0_12px_rgba(20,184,166,0.15)]'
                   : 'bg-dark-800 text-dark-400 border border-dark-700 hover:text-dark-200'
               )}
             >
@@ -221,7 +221,7 @@ export default function InsurerManagementPage() {
               <div
                 key={insurer._id || insurer.id}
                 onClick={() => openDetail(insurer)}
-                className="glass p-5 hover:bg-glass-medium hover:border-white/10 transition-all duration-300 cursor-pointer hover:-translate-y-0.5 group"
+                className="glass-card cyber-corners p-5 hover:bg-glass-medium hover:border-white/10 transition-all duration-300 cursor-pointer hover:-translate-y-0.5 group"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">

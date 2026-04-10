@@ -51,16 +51,19 @@ export default function Sidebar() {
     <aside
       className={cn(
         'h-screen sticky top-0 flex flex-col border-r border-white/5 transition-all duration-300',
-        'bg-dark-900/80 backdrop-blur-xl',
+        'bg-dark-950/80 backdrop-blur-xl',
         collapsed ? 'w-16' : 'w-64'
       )}
     >
       {/* Logo */}
       <div className="p-4 flex items-center gap-3 border-b border-white/5">
         {!collapsed && (
-          <h1 className="text-lg font-bold bg-gradient-to-r from-accent-teal to-accent-violet bg-clip-text text-transparent">
-            ClaimFlow AI
-          </h1>
+          <div>
+            <h1 className="text-lg font-bold text-gradient tracking-tight">
+              ClaimFlow AI
+            </h1>
+            <p className="text-[9px] uppercase tracking-[0.2em] text-dark-500 mt-0.5">Command Center</p>
+          </div>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
@@ -69,6 +72,9 @@ export default function Sidebar() {
           {collapsed ? <HiChevronRight className="w-4 h-4" /> : <HiChevronLeft className="w-4 h-4" />}
         </button>
       </div>
+
+      {/* Accent line */}
+      <div className="mx-3 h-[1px] bg-gradient-to-r from-transparent via-accent-teal/20 to-transparent mb-2" />
 
       {/* Nav */}
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
@@ -81,8 +87,8 @@ export default function Sidebar() {
               cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
                 isActive
-                  ? 'bg-accent-teal/10 text-accent-teal glow-teal'
-                  : 'text-dark-400 hover:bg-dark-800 hover:text-dark-200'
+                  ? 'bg-accent-teal/[0.08] text-accent-teal shadow-glow-teal border-l-2 border-accent-teal pl-[9px]'
+                  : 'text-dark-400 hover:bg-white/[0.03] hover:text-dark-200 border-l-2 border-transparent pl-[9px]'
               )
             }
           >
@@ -93,7 +99,7 @@ export default function Sidebar() {
       </nav>
 
       {/* User */}
-      <div className="p-3 border-t border-white/5">
+      <div className="p-3 border-t border-white/[0.04]">
         <div className={cn('flex items-center gap-3', collapsed && 'justify-center')}>
           <Avatar name={user?.name} size="sm" />
           {!collapsed && (

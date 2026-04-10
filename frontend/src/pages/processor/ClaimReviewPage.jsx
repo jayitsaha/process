@@ -234,9 +234,11 @@ export default function ClaimReviewPage() {
   }
 
   return (
-    <div className="space-y-4 pb-24">
+    <div className="space-y-4 pb-24" style={{ animation: 'fadeUp 0.4s ease-out' }}>
       {/* Header Bar */}
-      <ClaimReviewHeader claim={claim} />
+      <div className="scan-overlay">
+        <ClaimReviewHeader claim={claim} />
+      </div>
 
       {/* AI Recommendation Banner */}
       <AIRecommendationBanner aiResult={recommendation} />
@@ -245,6 +247,10 @@ export default function ClaimReviewPage() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Left Column - Documents (40% = 2/5) */}
         <div className="lg:col-span-2 space-y-4">
+          <div className="flex items-center gap-3 mb-1">
+            <div className="w-1 h-5 bg-gradient-to-b from-accent-teal to-transparent rounded-full" />
+            <h3 className="text-xs font-semibold text-dark-300 uppercase tracking-wider">Documents</h3>
+          </div>
           <div className="glass p-4 h-[calc(100vh-380px)] min-h-[400px] overflow-hidden">
             {showDocViewer ? (
               <DocumentViewer
@@ -266,7 +272,7 @@ export default function ClaimReviewPage() {
 
         {/* Right Column - AI Results Tabs (60% = 3/5) */}
         <div className="lg:col-span-3">
-          <div className="glass p-4">
+          <div className="glass-card scan-overlay p-4">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList className="mb-0">
                 <TabsTrigger value="ocr">OmniOCR</TabsTrigger>
@@ -301,7 +307,9 @@ export default function ClaimReviewPage() {
       </div>
 
       {/* Activity Timeline */}
-      <ActivityTimeline activities={activities} loading={false} />
+      <div className="glass-panel rounded-xl p-4">
+        <ActivityTimeline activities={activities} loading={false} />
+      </div>
 
       {/* Fixed Bottom Action Bar */}
       <ActionBar

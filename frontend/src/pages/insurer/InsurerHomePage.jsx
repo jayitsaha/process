@@ -149,7 +149,7 @@ export default function InsurerHomePage() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title={`Welcome back, ${user?.name?.split(' ')[0] || 'Admin'}`}
         description="Here's your insurance operations overview"
@@ -164,14 +164,16 @@ export default function InsurerHomePage() {
       {/* Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {statCards.map((s) => (
-          <StatCard key={s.title} {...s} />
+          <div key={s.title} className="cyber-corners">
+            <StatCard {...s} />
+          </div>
         ))}
       </div>
 
       {/* Main content row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Claims Trend Chart */}
-        <Card className="lg:col-span-2">
+        <Card className="glass-card lg:col-span-2 scan-overlay">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Claims Trend</CardTitle>
@@ -212,7 +214,12 @@ export default function InsurerHomePage() {
         </Card>
 
         {/* Quick Links / Products */}
-        <Card>
+        <Card className="glass-card">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-1 h-6 bg-gradient-to-b from-accent-violet to-transparent rounded-full" />
+            <h3 className="text-sm font-semibold text-dark-200 uppercase tracking-wider">Policy Products</h3>
+            <div className="flex-1 h-[1px] bg-gradient-to-r from-white/[0.06] to-transparent" />
+          </div>
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Policy Products</CardTitle>
@@ -258,7 +265,12 @@ export default function InsurerHomePage() {
       </div>
 
       {/* Recent Claims Table */}
-      <Card>
+      <Card className="glass-card">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-1 h-6 bg-gradient-to-b from-accent-teal to-transparent rounded-full" />
+          <h3 className="text-sm font-semibold text-dark-200 uppercase tracking-wider">Recent Claims</h3>
+          <div className="flex-1 h-[1px] bg-gradient-to-r from-white/[0.06] to-transparent" />
+        </div>
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle>Recent Claims</CardTitle>

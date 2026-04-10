@@ -45,6 +45,14 @@ export default {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'glass-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)',
       },
+      boxShadow: {
+        'glow-teal': '0 0 15px rgba(20,184,166,0.3)',
+        'glow-teal-lg': '0 0 30px rgba(20,184,166,0.4), 0 0 60px rgba(20,184,166,0.1)',
+        'glow-violet': '0 0 15px rgba(139,92,246,0.3)',
+        'glow-violet-lg': '0 0 30px rgba(139,92,246,0.4), 0 0 60px rgba(139,92,246,0.1)',
+        'glass': '0 4px 6px -1px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.05) inset',
+        'glass-hover': '0 10px 25px -5px rgba(0,0,0,0.2), 0 0 0 1px rgba(20,184,166,0.1) inset, 0 0 30px rgba(20,184,166,0.06)',
+      },
       backdropBlur: {
         xs: '2px',
       },
@@ -53,6 +61,13 @@ export default {
         'slide-up': 'slideUp 0.3s ease-out',
         'slide-down': 'slideDown 0.3s ease-out',
         'fade-in': 'fadeIn 0.2s ease-out',
+        'float': 'float 6s ease-in-out infinite',
+        'float-slow': 'float 10s ease-in-out infinite',
+        'float-fast': 'float 4s ease-in-out infinite',
+        'scan': 'scanLine 8s linear infinite',
+        'orbit': 'orbit 20s linear infinite',
+        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+        'shimmer': 'shimmer 2s linear infinite',
       },
       keyframes: {
         glow: {

@@ -18,7 +18,7 @@ export default function ActionBar({ claim, onApprove, onAdjust, onReject, onQuer
 
   if (isReadOnly) {
     return (
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-dark-900/90 backdrop-blur-xl border-t border-dark-700 px-6 py-3">
+      <div className="fixed bottom-0 left-0 right-0 z-30 backdrop-blur-xl bg-dark-950/80 border-t border-white/[0.04] shadow-[0_-4px_20px_rgba(0,0,0,0.3)] px-6 py-3">
         <div className="max-w-screen-2xl mx-auto flex items-center justify-center">
           <span className="text-sm text-dark-500">
             This claim has been {claim?.status}. No further actions available.
@@ -29,7 +29,7 @@ export default function ActionBar({ claim, onApprove, onAdjust, onReject, onQuer
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-dark-900/90 backdrop-blur-xl border-t border-dark-700">
+    <div className="fixed bottom-0 left-0 right-0 z-30 backdrop-blur-xl bg-dark-950/80 border-t border-white/[0.04] shadow-[0_-4px_20px_rgba(0,0,0,0.3)]">
       <div className="max-w-screen-2xl mx-auto px-6 py-3">
         {/* Comment textarea (expandable) */}
         {showComment && (

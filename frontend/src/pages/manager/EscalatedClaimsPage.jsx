@@ -175,7 +175,7 @@ export default function EscalatedClaimsPage() {
   ], []);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -197,35 +197,35 @@ export default function EscalatedClaimsPage() {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="glass p-4">
+        <div className="glass-card p-4 border-l-2 border-l-orange-500">
           <div className="flex items-center gap-2 mb-2">
             <HiExclamation className="w-4 h-4 text-orange-400" />
             <span className="text-xs text-dark-500 uppercase tracking-wider">Total</span>
           </div>
           <p className="text-2xl font-bold text-dark-100">{claims.length}</p>
         </div>
-        <div className="glass p-4 border border-rose-500/20">
+        <div className="glass-card p-4 border-l-2 border-l-rose-500 border border-rose-500/20">
           <div className="flex items-center gap-2 mb-2">
             <HiClock className="w-4 h-4 text-rose-400" />
             <span className="text-xs text-dark-500 uppercase tracking-wider">SLA Breached</span>
           </div>
           <p className="text-2xl font-bold text-rose-400">{slaBreached}</p>
         </div>
-        <div className="glass p-4">
+        <div className="glass-card p-4 border-l-2 border-l-amber-500">
           <div className="flex items-center gap-2 mb-2">
             <HiShieldExclamation className="w-4 h-4 text-amber-400" />
             <span className="text-xs text-dark-500 uppercase tracking-wider">Fraud Flags</span>
           </div>
           <p className="text-2xl font-bold text-amber-400">{fraudFlags}</p>
         </div>
-        <div className="glass p-4">
+        <div className="glass-card p-4 border-l-2 border-l-violet-500">
           <div className="flex items-center gap-2 mb-2">
             <HiCurrencyRupee className="w-4 h-4 text-violet-400" />
             <span className="text-xs text-dark-500 uppercase tracking-wider">High Value</span>
           </div>
           <p className="text-2xl font-bold text-violet-400">{highValue}</p>
         </div>
-        <div className="glass p-4">
+        <div className="glass-card p-4 border-l-2 border-l-teal-500">
           <div className="flex items-center gap-2 mb-2">
             <HiCurrencyRupee className="w-4 h-4 text-teal-400" />
             <span className="text-xs text-dark-500 uppercase tracking-wider">Total Amount</span>

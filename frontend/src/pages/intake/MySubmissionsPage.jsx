@@ -132,7 +132,7 @@ export default function MySubmissionsPage() {
   );
 
   return (
-    <div>
+    <div style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="My Submissions"
         description={`Tracking ${submissions.length} submitted claims`}

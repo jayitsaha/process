@@ -226,7 +226,7 @@ export default function AllClaimsPage() {
   ], [claims, selectedRows]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -249,9 +249,13 @@ export default function AllClaimsPage() {
 
       {/* Filter Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="flex-wrap">
+        <TabsList className="flex-wrap glass-card p-1">
           {FILTER_TABS.map(tab => (
-            <TabsTrigger key={tab.value} value={tab.value}>
+            <TabsTrigger
+              key={tab.value}
+              value={tab.value}
+              className={activeTab === tab.value ? 'shadow-[0_0_12px_rgba(20,184,166,0.2)]' : ''}
+            >
               {tab.label}
             </TabsTrigger>
           ))}
@@ -260,7 +264,7 @@ export default function AllClaimsPage() {
 
       {/* Bulk Actions Toolbar */}
       {selectedRows.length > 0 && (
-        <div className="glass p-3 flex items-center gap-4 border border-accent-teal/30 animate-fade-in">
+        <div className="glass-panel p-3 flex items-center gap-4 border border-accent-teal/30 animate-fade-in">
           <span className="text-sm text-dark-300">
             <span className="font-semibold text-accent-teal">{selectedRows.length}</span> claim{selectedRows.length !== 1 ? 's' : ''} selected
           </span>

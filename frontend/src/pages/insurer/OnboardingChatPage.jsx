@@ -384,7 +384,7 @@ export default function OnboardingChatPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] gap-6 animate-fade-in">
+    <div className="flex h-[calc(100vh-8rem)] gap-6 animate-fade-in" style={{ animation: 'fadeUp 0.4s ease-out' }}>
       {/* Left: Step Progress */}
       <div className="w-72 flex-shrink-0 hidden lg:block">
         <div className="glass h-full p-5 flex flex-col">
@@ -421,7 +421,7 @@ export default function OnboardingChatPage() {
                   {i < ONBOARDING_STEPS.length - 1 && (
                     <div className={cn(
                       'absolute left-[1.55rem] top-[2.75rem] w-0.5 h-5',
-                      isCompleted ? 'bg-accent-teal' : 'bg-dark-600'
+                      isCompleted ? 'bg-gradient-to-b from-accent-teal to-accent-teal/50' : 'bg-dark-600'
                     )} />
                   )}
 
@@ -429,7 +429,7 @@ export default function OnboardingChatPage() {
                   <div className={cn(
                     'w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold',
                     isCompleted && 'bg-accent-teal text-white',
-                    isCurrent && 'bg-accent-teal/20 text-accent-teal border border-accent-teal/30',
+                    isCurrent && 'bg-accent-teal/20 text-accent-teal border border-accent-teal/30 glow-border-teal',
                     isFuture && 'bg-dark-700 text-dark-500'
                   )}>
                     {isCompleted ? <HiCheck className="w-4 h-4" /> : step.icon}
@@ -513,7 +513,7 @@ export default function OnboardingChatPage() {
         </div>
 
         {/* Input Bar */}
-        <div className="glass p-3">
+        <div className="bg-dark-950/80 backdrop-blur-xl border-t border-white/[0.04] rounded-xl p-3">
           <div className="flex items-end gap-3">
             {/* File Upload */}
             <input

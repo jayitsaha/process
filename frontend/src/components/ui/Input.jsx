@@ -8,11 +8,10 @@ const Input = forwardRef(({ className, label, error, ...props }, ref) => {
       <input
         ref={ref}
         className={cn(
-          'w-full px-4 py-2.5 bg-dark-800 border rounded-lg text-dark-100 placeholder-dark-500',
-          'focus:outline-none focus:ring-1 transition-colors',
-          error
-            ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500'
-            : 'border-dark-600 focus:border-accent-teal focus:ring-accent-teal',
+          'w-full px-4 py-2.5 bg-dark-800/60 backdrop-blur-sm border rounded-lg text-dark-100 placeholder-dark-500',
+          'focus:outline-none focus:ring-2 focus:ring-accent-teal/20 focus:border-accent-teal/50 focus:shadow-glow-teal',
+          'transition-all duration-300',
+          error ? 'border-rose-500/50 focus:ring-rose-500/20' : 'border-white/[0.06]',
           className
         )}
         {...props}

@@ -43,7 +43,7 @@ export default function IntakeDashboard() {
   const recentClaims = submissions.slice(0, 5);
 
   return (
-    <div>
+    <div style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Intake Dashboard"
         description="Submit and track insurance claims through the AI pipeline"
@@ -62,30 +62,38 @@ export default function IntakeDashboard() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <StatCard
-            title="Submitted Today"
-            value={submittedToday}
-            icon={HiDocumentAdd}
-            subtitle="Claims entered today"
-          />
-          <StatCard
-            title="In Pipeline"
-            value={inPipeline}
-            icon={HiClipboardList}
-            subtitle="Processing through AI"
-          />
-          <StatCard
-            title="Pending Queries"
-            value={pendingQueries}
-            icon={HiQuestionMarkCircle}
-            subtitle={pendingQueries > 0 ? 'Requires your attention' : 'No open queries'}
-          />
-          <StatCard
-            title="Completed"
-            value={completed}
-            icon={HiCheckCircle}
-            subtitle="Approved or settled"
-          />
+          <div className="cyber-corners">
+            <StatCard
+              title="Submitted Today"
+              value={submittedToday}
+              icon={HiDocumentAdd}
+              subtitle="Claims entered today"
+            />
+          </div>
+          <div className="cyber-corners">
+            <StatCard
+              title="In Pipeline"
+              value={inPipeline}
+              icon={HiClipboardList}
+              subtitle="Processing through AI"
+            />
+          </div>
+          <div className="cyber-corners">
+            <StatCard
+              title="Pending Queries"
+              value={pendingQueries}
+              icon={HiQuestionMarkCircle}
+              subtitle={pendingQueries > 0 ? 'Requires your attention' : 'No open queries'}
+            />
+          </div>
+          <div className="cyber-corners">
+            <StatCard
+              title="Completed"
+              value={completed}
+              icon={HiCheckCircle}
+              subtitle="Approved or settled"
+            />
+          </div>
         </div>
       )}
 
@@ -93,7 +101,7 @@ export default function IntakeDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <Link
           to="/intake/new"
-          className="glass p-5 group hover:bg-glass-medium hover:border-white/10 transition-all duration-300 cursor-pointer hover:-translate-y-0.5"
+          className="glass glow-border-teal p-5 group hover:bg-glass-medium hover:border-white/10 transition-all duration-300 cursor-pointer hover:-translate-y-0.5"
         >
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-xl bg-gradient-to-br from-accent-teal/20 to-teal-600/10 group-hover:from-accent-teal/30 group-hover:to-teal-600/20 transition-all">
@@ -141,7 +149,11 @@ export default function IntakeDashboard() {
       {/* Recent Submissions */}
       <div className="glass overflow-hidden">
         <div className="px-5 py-4 border-b border-dark-700 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-dark-100">Recent Submissions</h2>
+          <div className="flex items-center gap-3">
+            <div className="w-1 h-6 bg-gradient-to-b from-accent-teal to-transparent rounded-full" />
+            <h3 className="text-sm font-semibold text-dark-200 uppercase tracking-wider">Recent Submissions</h3>
+            <div className="flex-1 h-[1px] bg-gradient-to-r from-white/[0.06] to-transparent" />
+          </div>
           <Link to="/intake/submissions" className="text-xs text-accent-teal hover:text-teal-300 transition-colors flex items-center gap-1">
             View all <HiArrowRight className="w-3 h-3" />
           </Link>

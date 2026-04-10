@@ -27,16 +27,16 @@ export default function DataTable({ columns, data, searchable = false, searchPla
       {searchable && (
         <SearchInput value={globalFilter} onChange={setGlobalFilter} placeholder={searchPlaceholder} className="max-w-sm" />
       )}
-      <div className="glass overflow-hidden">
+      <div className="glass-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               {table.getHeaderGroups().map((headerGroup) => (
-                <tr key={headerGroup.id} className="border-b border-dark-700">
+                <tr key={headerGroup.id} className="border-b border-white/[0.04]">
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
-                      className={cn('px-4 py-3 text-left text-xs font-medium text-dark-400 uppercase tracking-wider', header.column.getCanSort() && 'cursor-pointer select-none hover:text-dark-200')}
+                      className={cn('px-4 py-3 text-left font-medium text-dark-500 uppercase tracking-wider text-[10px]', header.column.getCanSort() && 'cursor-pointer select-none hover:text-dark-200')}
                       onClick={header.column.getToggleSortingHandler()}
                     >
                       <div className="flex items-center gap-1">
@@ -53,7 +53,7 @@ export default function DataTable({ columns, data, searchable = false, searchPla
               {table.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
-                  className={cn('border-b border-dark-800 hover:bg-dark-800/50 transition-colors', onRowClick && 'cursor-pointer')}
+                  className={cn('border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors', onRowClick && 'cursor-pointer')}
                   onClick={() => onRowClick?.(row.original)}
                 >
                   {row.getVisibleCells().map((cell) => (

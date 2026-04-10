@@ -180,8 +180,14 @@ export default function UserManagementPage() {
       header: 'Role',
       cell: ({ getValue }) => {
         const role = getValue();
+        const glowMap = {
+          insurer_admin: 'shadow-[0_0_8px_rgba(245,158,11,0.3)]',
+          tpa_intake: 'shadow-[0_0_8px_rgba(59,130,246,0.3)]',
+          tpa_processor: 'shadow-[0_0_8px_rgba(20,184,166,0.3)]',
+          tpa_manager: 'shadow-[0_0_8px_rgba(139,92,246,0.3)]',
+        };
         return (
-          <Badge variant={ROLE_BADGE_VARIANTS[role] || 'default'}>
+          <Badge variant={ROLE_BADGE_VARIANTS[role] || 'default'} className={glowMap[role] || ''}>
             {getRoleLabel(role)}
           </Badge>
         );
@@ -246,7 +252,7 @@ export default function UserManagementPage() {
   }));
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="User Management"
         description="Manage system users, roles, and access permissions"
@@ -256,7 +262,7 @@ export default function UserManagementPage() {
               <HiRefresh className={cn('w-4 h-4', loading && 'animate-spin')} />
               Refresh
             </Button>
-            <Button size="sm" onClick={() => setShowCreateModal(true)}>
+            <Button size="sm" onClick={() => setShowCreateModal(true)} className="btn-shine">
               <HiUserAdd className="w-4 h-4" />
               Add User
             </Button>
@@ -279,7 +285,7 @@ export default function UserManagementPage() {
             className={cn(
               'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
               roleFilter === tab.key
-                ? 'bg-accent-teal/20 text-accent-teal border border-accent-teal/30'
+                ? 'bg-accent-teal/20 text-accent-teal border border-accent-teal/30 shadow-[0_0_12px_rgba(20,184,166,0.15)]'
                 : 'bg-dark-800 text-dark-400 border border-dark-700 hover:text-dark-200'
             )}
           >

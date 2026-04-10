@@ -13,7 +13,7 @@ export default function PipelineFunnel({ data = {}, title = 'Claims Pipeline' })
   const maxVal = Math.max(...values, 1);
 
   return (
-    <div className="glass p-5">
+    <div className="glass-card p-5">
       <h3 className="text-sm font-medium text-dark-300 mb-5">{title}</h3>
       <div className="space-y-3">
         {STAGES.map((stage, index) => {

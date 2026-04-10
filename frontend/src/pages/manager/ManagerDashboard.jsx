@@ -99,7 +99,7 @@ export default function ManagerDashboard() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -121,70 +121,93 @@ export default function ManagerDashboard() {
 
       {/* KPI Row */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <StatCard
-          title="Total Active"
-          value={stats?.totalActive ?? stats?.activeClaims ?? 0}
-          icon={HiCollection}
-          subtitle="Claims in pipeline"
-          trend={stats?.activeGrowth}
-          trendUp={stats?.activeGrowth > 0}
-        />
-        <StatCard
-          title="Pre-Auth Pending"
-          value={stats?.preAuthPending ?? stats?.pendingPreAuth ?? 0}
-          icon={HiClock}
-          subtitle="Awaiting review"
-          className="hover:border-amber-500/30"
-        />
-        <StatCard
-          title="SLA Compliance"
-          value={`${stats?.slaCompliance ?? stats?.slaRate ?? 0}%`}
-          icon={HiShieldCheck}
-          subtitle="Within SLA targets"
-          trend={stats?.slaChange}
-          trendUp={stats?.slaChange > 0}
-        />
-        <StatCard
-          title="Avg TAT"
-          value={stats?.avgTAT ? `${stats.avgTAT}h` : stats?.averageTAT ? `${stats.averageTAT}h` : '0h'}
-          icon={HiTrendingUp}
-          subtitle="Turn-around time"
-        />
-        <StatCard
-          title="Escalations"
-          value={stats?.escalations ?? stats?.escalatedCount ?? 0}
-          icon={HiExclamation}
-          subtitle="Needs attention"
-          className={stats?.escalations > 0 ? 'border border-orange-500/20' : ''}
-        />
-        <StatCard
-          title="Today's Throughput"
-          value={stats?.todayThroughput ?? stats?.todayProcessed ?? 0}
-          icon={HiLightningBolt}
-          subtitle="Claims processed today"
-          trend={stats?.throughputChange}
-          trendUp={stats?.throughputChange > 0}
-        />
+        <div className="cyber-corners">
+          <StatCard
+            title="Total Active"
+            value={stats?.totalActive ?? stats?.activeClaims ?? 0}
+            icon={HiCollection}
+            subtitle="Claims in pipeline"
+            trend={stats?.activeGrowth}
+            trendUp={stats?.activeGrowth > 0}
+          />
+        </div>
+        <div className="cyber-corners">
+          <StatCard
+            title="Pre-Auth Pending"
+            value={stats?.preAuthPending ?? stats?.pendingPreAuth ?? 0}
+            icon={HiClock}
+            subtitle="Awaiting review"
+            className="hover:border-amber-500/30"
+          />
+        </div>
+        <div className="cyber-corners">
+          <StatCard
+            title="SLA Compliance"
+            value={`${stats?.slaCompliance ?? stats?.slaRate ?? 0}%`}
+            icon={HiShieldCheck}
+            subtitle="Within SLA targets"
+            trend={stats?.slaChange}
+            trendUp={stats?.slaChange > 0}
+          />
+        </div>
+        <div className="cyber-corners">
+          <StatCard
+            title="Avg TAT"
+            value={stats?.avgTAT ? `${stats.avgTAT}h` : stats?.averageTAT ? `${stats.averageTAT}h` : '0h'}
+            icon={HiTrendingUp}
+            subtitle="Turn-around time"
+          />
+        </div>
+        <div className="cyber-corners">
+          <StatCard
+            title="Escalations"
+            value={stats?.escalations ?? stats?.escalatedCount ?? 0}
+            icon={HiExclamation}
+            subtitle="Needs attention"
+            className={stats?.escalations > 0 ? 'border border-orange-500/20' : ''}
+          />
+        </div>
+        <div className="cyber-corners">
+          <StatCard
+            title="Today's Throughput"
+            value={stats?.todayThroughput ?? stats?.todayProcessed ?? 0}
+            icon={HiLightningBolt}
+            subtitle="Claims processed today"
+            trend={stats?.throughputChange}
+            trendUp={stats?.throughputChange > 0}
+          />
+        </div>
       </div>
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Claims by Status */}
-        <ClaimsByStatusChart data={statusChartData} />
+        <div className="glass-card scan-overlay">
+          <ClaimsByStatusChart data={statusChartData} />
+        </div>
 
         {/* Claims Trend */}
-        <ClaimsTrendChart data={trendData} />
+        <div className="glass-card scan-overlay">
+          <ClaimsTrendChart data={trendData} />
+        </div>
 
         {/* SLA Compliance */}
-        <SLAComplianceChart data={slaData} />
+        <div className="glass-card scan-overlay">
+          <SLAComplianceChart data={slaData} />
+        </div>
 
         {/* Processor Workload */}
-        <ProcessorWorkloadChart data={workloadChartData} />
+        <div className="glass-card scan-overlay">
+          <ProcessorWorkloadChart data={workloadChartData} />
+        </div>
 
         {/* Recent Escalations */}
-        <div className="glass p-5">
+        <div className="glass-card p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-dark-300">Recent Escalations</h3>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-1 h-5 bg-gradient-to-b from-rose-500 to-transparent rounded-full" />
+              <h3 className="text-xs font-semibold text-dark-300 uppercase tracking-wider">Recent Escalations</h3>
+            </div>
             <Button
               variant="ghost"
               size="sm"
@@ -229,7 +252,9 @@ export default function ManagerDashboard() {
         </div>
 
         {/* Pipeline Funnel */}
-        <PipelineFunnel data={pipelineData} />
+        <div className="glow-border-violet">
+          <PipelineFunnel data={pipelineData} />
+        </div>
       </div>
     </div>
   );

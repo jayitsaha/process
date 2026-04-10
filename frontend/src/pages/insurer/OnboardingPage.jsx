@@ -51,7 +51,7 @@ function SessionCard({ session, onClick }) {
   const isPending = session.status === 'in_progress' || session.status === 'active';
 
   return (
-    <Card hover onClick={onClick} className="group">
+    <Card hover onClick={onClick} className="group glass-card">
       <div className="flex items-start justify-between">
         <div className="flex items-start gap-4 min-w-0">
           <div className={cn(
@@ -157,9 +157,9 @@ export default function OnboardingPage() {
   const completed = sessions.filter(s => s.status === 'completed' || s.status === 'confirmed');
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       {/* Hero Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-accent-teal/20 via-dark-800 to-accent-violet/20 border border-white/5">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-accent-teal/10 via-dark-950/50 to-accent-violet/10 border border-white/5 scan-overlay">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-accent-teal/10 rounded-full blur-3xl" />

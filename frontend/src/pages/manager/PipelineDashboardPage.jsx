@@ -167,7 +167,7 @@ export default function PipelineDashboardPage() {
   const maxStageCount = Math.max(...Object.values(stages), 1);
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Pipeline Dashboard"
         description="Real-time claims pipeline visualization and AI engine performance"
@@ -210,7 +210,7 @@ export default function PipelineDashboardPage() {
       {/* Pipeline Funnel + SLA Gauge */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Pipeline Flow */}
-        <div className="lg:col-span-3 glass p-6">
+        <div className="lg:col-span-3 glass p-6 scan-overlay">
           <h3 className="text-sm font-semibold text-dark-200 uppercase tracking-wider mb-5 flex items-center gap-2">
             <HiChartBar className="w-4 h-4 text-accent-teal" />
             Claims Pipeline
@@ -258,7 +258,7 @@ export default function PipelineDashboardPage() {
         </div>
 
         {/* SLA Gauge */}
-        <Card className="flex flex-col items-center justify-center">
+        <Card className="flex flex-col items-center justify-center glass-card" style={{ boxShadow: '0 0 20px rgba(20,184,166,0.08)' }}>
           <CardHeader className="w-full">
             <CardTitle className="flex items-center gap-2 text-center justify-center">
               <HiShieldCheck className="w-4 h-4 text-accent-teal" />
@@ -292,7 +292,7 @@ export default function PipelineDashboardPage() {
       {/* Row 2: Avg TAT by Phase + AI Engine Performance */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Avg TAT by Phase */}
-        <Card>
+        <Card className="glass-card scan-overlay">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <HiClock className="w-4 h-4 text-amber-400" />
@@ -336,7 +336,7 @@ export default function PipelineDashboardPage() {
         </Card>
 
         {/* AI Engine Performance */}
-        <Card>
+        <Card className="glass-card cyber-corners">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <HiLightningBolt className="w-4 h-4 text-accent-violet" />
@@ -400,7 +400,7 @@ export default function PipelineDashboardPage() {
       </div>
 
       {/* Throughput Comparison */}
-      <Card>
+      <Card className="glass-card">
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">

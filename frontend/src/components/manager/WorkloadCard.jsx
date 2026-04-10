@@ -28,7 +28,7 @@ export default function WorkloadCard({ processor, onClick, selected, onSelect })
   return (
     <div
       className={cn(
-        'glass p-5 cursor-pointer transition-all duration-300 hover:bg-glass-medium group',
+        'glass-card cyber-corners p-5 cursor-pointer transition-all duration-300 hover:bg-glass-medium group',
         selected && 'ring-1 ring-accent-teal bg-glass-medium'
       )}
       onClick={() => onClick?.(processor)}
@@ -65,7 +65,14 @@ export default function WorkloadCard({ processor, onClick, selected, onSelect })
         <div className="h-2 bg-dark-700 rounded-full overflow-hidden">
           <div
             className={cn('h-full rounded-full transition-all duration-700', load.color)}
-            style={{ width: `${pct}%` }}
+            style={{
+              width: `${pct}%`,
+              boxShadow: load.variant === 'emerald' || load.variant === 'teal'
+                ? '0 0 8px rgba(20,184,166,0.3)'
+                : load.variant === 'amber'
+                  ? '0 0 8px rgba(245,158,11,0.3)'
+                  : '0 0 8px rgba(244,63,94,0.3)',
+            }}
           />
         </div>
       </div>

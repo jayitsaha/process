@@ -49,7 +49,7 @@ function PolicyCard({ policy, onClick }) {
   const isActive = (policy.status || 'active') === 'active';
 
   return (
-    <Card hover onClick={onClick} className="group relative overflow-hidden">
+    <Card hover onClick={onClick} className="group relative overflow-hidden glass-card cyber-corners">
       {/* Gradient accent */}
       <div className={cn('absolute top-0 left-0 right-0 h-1 bg-gradient-to-r', gradient.replace('to-transparent', 'to-dark-800'))} />
 
@@ -164,7 +164,7 @@ export default function PolicyProductsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Policy Products"
         description={`${policies.length} product${policies.length !== 1 ? 's' : ''} configured`}
@@ -177,7 +177,7 @@ export default function PolicyProductsPage() {
       />
 
       {/* Search & filters */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 backdrop-blur-sm">
         <SearchInput
           value={search}
           onChange={setSearch}

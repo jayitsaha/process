@@ -88,7 +88,7 @@ export default function QueryThread({ query, onReply, loading = false }) {
   const responses = query.responses || [];
 
   return (
-    <div className="glass overflow-hidden">
+    <div className="glass glass-card overflow-hidden">
       {/* Query Header */}
       <div
         className="p-4 flex items-start justify-between cursor-pointer hover:bg-dark-800/50 transition-colors"
@@ -158,7 +158,7 @@ export default function QueryThread({ query, onReply, loading = false }) {
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder="Type your reply..."
                 rows={3}
-                className="w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-lg text-sm text-dark-100 placeholder-dark-500 focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal resize-none transition-colors"
+                className="w-full px-4 py-3 bg-dark-900/60 backdrop-blur-sm border border-white/[0.06] rounded-lg text-sm text-dark-100 placeholder-dark-500 focus:outline-none focus:shadow-glow-teal focus:border-accent-teal/40 resize-none transition-colors"
               />
 
               {/* Attachments preview */}

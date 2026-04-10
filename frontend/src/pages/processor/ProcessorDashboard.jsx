@@ -68,10 +68,10 @@ export default function ProcessorDashboard() {
   const completedToday = stats?.completedToday ?? stats?.todayCompleted ?? 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       {/* SLA Alert Banner */}
       {slaAlerts.length > 0 && (
-        <div className="relative overflow-hidden rounded-xl border border-rose-500/30 bg-gradient-to-r from-rose-600/20 via-amber-600/10 to-rose-600/20 p-4 shadow-[0_0_30px_rgba(244,63,94,0.1)]">
+        <div className="relative overflow-hidden rounded-xl bg-rose-500/10 border border-rose-500/20 backdrop-blur-sm p-4 shadow-[0_0_30px_rgba(244,63,94,0.1)] animate-pulse-glow">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(244,63,94,0.1),transparent_70%)]" />
           <div className="relative flex items-center gap-3">
             <div className="p-2 rounded-lg bg-rose-500/20">
@@ -89,7 +89,7 @@ export default function ProcessorDashboard() {
               variant="outline"
               size="sm"
               onClick={() => navigate('/processor/pre-auth')}
-              className="border-rose-500/30 text-rose-400 hover:bg-rose-500/10"
+              className="border-rose-500/30 text-rose-400 hover:bg-rose-500/10 btn-shine"
             >
               View Queue
               <HiArrowRight className="w-3.5 h-3.5" />
@@ -154,15 +154,15 @@ export default function ProcessorDashboard() {
 
       {/* Quick Actions */}
       <div className="flex gap-3 flex-wrap">
-        <Button variant="primary" size="sm" onClick={() => navigate('/processor/pre-auth')}>
+        <Button variant="primary" size="sm" className="btn-shine" onClick={() => navigate('/processor/pre-auth')}>
           <HiShieldCheck className="w-4 h-4" />
           Pre-Auth Queue
         </Button>
-        <Button variant="secondary" size="sm" onClick={() => navigate('/processor/final-claims')}>
+        <Button variant="secondary" size="sm" className="btn-shine" onClick={() => navigate('/processor/final-claims')}>
           <HiDocumentText className="w-4 h-4" />
           Final Claims
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => navigate('/processor/history')}>
+        <Button variant="ghost" size="sm" className="btn-shine" onClick={() => navigate('/processor/history')}>
           <HiClock className="w-4 h-4" />
           My History
         </Button>
@@ -172,6 +172,10 @@ export default function ProcessorDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Pre-Auth Queue Mini Table */}
         <div className="glass p-5">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-1 h-5 bg-gradient-to-b from-accent-teal to-transparent rounded-full" />
+            <h3 className="text-xs font-semibold text-dark-300 uppercase tracking-wider">Pre-Auth Queue</h3>
+          </div>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-dark-200 uppercase tracking-wider flex items-center gap-2">
               <HiShieldCheck className="w-4 h-4 text-accent-violet" />
@@ -226,6 +230,10 @@ export default function ProcessorDashboard() {
 
         {/* Final Claims Mini Table */}
         <div className="glass p-5">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-1 h-5 bg-gradient-to-b from-accent-teal to-transparent rounded-full" />
+            <h3 className="text-xs font-semibold text-dark-300 uppercase tracking-wider">Final Claims</h3>
+          </div>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-dark-200 uppercase tracking-wider flex items-center gap-2">
               <HiDocumentText className="w-4 h-4 text-blue-400" />

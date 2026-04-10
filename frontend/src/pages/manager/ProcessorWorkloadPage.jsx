@@ -131,7 +131,7 @@ export default function ProcessorWorkloadPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -148,21 +148,21 @@ export default function ProcessorWorkloadPage() {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="glass p-4 text-center">
+        <div className="glass-card cyber-corners p-4 text-center">
           <p className="text-2xl font-bold text-dark-100">{processors.length}</p>
           <p className="text-xs text-dark-500 mt-1">Active Processors</p>
         </div>
-        <div className="glass p-4 text-center">
+        <div className="glass-card cyber-corners p-4 text-center">
           <p className="text-2xl font-bold text-dark-100">{totalActive}</p>
           <p className="text-xs text-dark-500 mt-1">Total Active Claims</p>
         </div>
-        <div className="glass p-4 text-center">
+        <div className="glass-card cyber-corners p-4 text-center">
           <p className={`text-2xl font-bold ${totalSLACritical > 0 ? 'text-rose-400' : 'text-dark-100'}`}>
             {totalSLACritical}
           </p>
           <p className="text-xs text-dark-500 mt-1">SLA-Critical Claims</p>
         </div>
-        <div className="glass p-4 text-center">
+        <div className="glass-card cyber-corners p-4 text-center">
           <p className={`text-2xl font-bold ${overloaded > 0 ? 'text-amber-400' : 'text-dark-100'}`}>
             {overloaded}
           </p>

@@ -15,11 +15,11 @@ export default function Modal({ open, onClose, title, description, children, cla
   return (
     <Dialog.Root open={open} onOpenChange={onClose}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fade-in" />
+        <Dialog.Overlay className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 animate-fade-in" />
         <Dialog.Content
           className={cn(
             'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50',
-            'bg-dark-800 border border-dark-600 rounded-xl shadow-2xl p-6',
+            'glass-card rounded-xl shadow-2xl p-6',
             'w-[95vw] animate-slide-up',
             sizes[size],
             className

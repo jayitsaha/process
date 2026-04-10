@@ -57,6 +57,7 @@ export default function AIRecommendationBanner({ aiResult }) {
       `bg-gradient-to-r ${config.gradient}`,
       config.border,
       config.glow,
+      'backdrop-blur-sm',
     )}>
       {/* Decorative background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(255,255,255,0.05),transparent_70%)]" />

@@ -8,7 +8,7 @@ export default function ClaimIntakePage() {
   const navigate = useNavigate();
 
   return (
-    <div>
+    <div style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Submit New Claim"
         description="Upload claim documents and submit to the AI processing pipeline"
@@ -23,7 +23,7 @@ export default function ClaimIntakePage() {
       {/* Progress hint */}
       <div className="mb-8 glass p-4 flex items-center gap-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-accent-teal/20 border border-accent-teal/50 flex items-center justify-center text-xs font-bold text-accent-teal">1</div>
+          <div className="w-8 h-8 rounded-full bg-accent-teal/20 border border-accent-teal/50 flex items-center justify-center text-xs font-bold text-accent-teal shadow-glow-teal">1</div>
           <span className="text-sm text-dark-200 font-medium">Select Details</span>
         </div>
         <div className="w-8 h-0.5 bg-dark-600 rounded-full" />

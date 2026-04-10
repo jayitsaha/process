@@ -107,7 +107,7 @@ export default function MyHistoryPage() {
   }).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Decision History"
         description="Your past claim review decisions"
@@ -122,23 +122,23 @@ export default function MyHistoryPage() {
       {/* Summary Stats */}
       {!loading && claims.length > 0 && (
         <div className="flex items-center gap-4 flex-wrap">
-          <div className="glass px-4 py-2.5 flex items-center gap-2">
+          <div className="glass-panel px-4 py-2.5 rounded-lg flex items-center gap-2">
             <span className="text-sm text-dark-400">Total:</span>
-            <span className="text-sm font-semibold text-dark-200">{claims.length}</span>
+            <span className="text-sm font-semibold font-mono text-dark-200">{claims.length}</span>
           </div>
-          <div className="glass px-4 py-2.5 flex items-center gap-2">
+          <div className="glass-panel px-4 py-2.5 rounded-lg flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="text-sm text-dark-400">Approved:</span>
-            <span className="text-sm font-semibold text-emerald-400">{approvedCount}</span>
+            <span className="text-sm font-semibold font-mono text-emerald-400">{approvedCount}</span>
           </div>
-          <div className="glass px-4 py-2.5 flex items-center gap-2">
+          <div className="glass-panel px-4 py-2.5 rounded-lg flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-rose-400" />
             <span className="text-sm text-dark-400">Rejected:</span>
-            <span className="text-sm font-semibold text-rose-400">{rejectedCount}</span>
+            <span className="text-sm font-semibold font-mono text-rose-400">{rejectedCount}</span>
           </div>
-          <div className="glass px-4 py-2.5 flex items-center gap-2">
+          <div className="glass-panel px-4 py-2.5 rounded-lg flex items-center gap-2">
             <span className="text-sm text-dark-400">Approval Rate:</span>
-            <span className="text-sm font-semibold text-accent-teal">
+            <span className="text-sm font-semibold font-mono text-accent-teal">
               {claims.length > 0 ? ((approvedCount / claims.length) * 100).toFixed(1) : 0}%
             </span>
           </div>

@@ -100,9 +100,11 @@ export default function PreAuthQueuePage() {
       cell: (info) => {
         const row = info.row.original;
         return info.getValue() ? (
-          <SLATimer deadline={info.getValue()} isBreached={row.slaBreached} />
+          <span className="font-mono" data-value={info.getValue()}>
+            <SLATimer deadline={info.getValue()} isBreached={row.slaBreached} />
+          </span>
         ) : (
-          <span className="text-xs text-dark-500">--</span>
+          <span className="text-xs text-dark-500 font-mono">--</span>
         );
       },
       enableSorting: false,
@@ -132,7 +134,7 @@ export default function PreAuthQueuePage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Pre-Auth Queue"
         description="Pre-authorization claims requiring review"
@@ -145,7 +147,7 @@ export default function PreAuthQueuePage() {
       />
 
       {/* Filters */}
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className="glass-panel flex items-center gap-3 flex-wrap p-4 rounded-xl">
         <div className="flex items-center gap-2">
           <HiFilter className="w-4 h-4 text-dark-500" />
           <span className="text-sm text-dark-400">Filter:</span>

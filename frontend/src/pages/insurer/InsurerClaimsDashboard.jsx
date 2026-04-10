@@ -211,7 +211,7 @@ export default function InsurerClaimsDashboard() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Claims Dashboard"
         description={`${claims.length} total claims across all products`}
@@ -232,12 +232,14 @@ export default function InsurerClaimsDashboard() {
       {/* Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {statCards.map((s) => (
-          <StatCard key={s.title} {...s} />
+          <div key={s.title} className="cyber-corners">
+            <StatCard {...s} />
+          </div>
         ))}
       </div>
 
       {/* Filter Bar */}
-      <Card className="flex flex-wrap items-center gap-4 p-4">
+      <Card className="glass-panel flex flex-wrap items-center gap-4 p-4">
         <div className="flex items-center gap-2 text-dark-400">
           <HiFilter className="w-4 h-4" />
           <span className="text-sm font-medium">Filters</span>

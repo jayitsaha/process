@@ -4,8 +4,8 @@ export default function Card({ children, className, hover = false, ...props }) {
   return (
     <div
       className={cn(
-        'glass p-6',
-        hover && 'hover:bg-glass-medium hover:border-white/10 transition-all duration-300 cursor-pointer hover:-translate-y-0.5',
+        'glass-card p-6',
+        hover && 'glass-card-interactive',
         className
       )}
       {...props}

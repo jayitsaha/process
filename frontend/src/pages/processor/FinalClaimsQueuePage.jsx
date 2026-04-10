@@ -169,7 +169,7 @@ export default function FinalClaimsQueuePage() {
   }).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Final Claims Queue"
         description="Final settlement claims for review"
@@ -190,7 +190,7 @@ export default function FinalClaimsQueuePage() {
       />
 
       {/* Filters */}
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className="glass-panel flex items-center gap-3 flex-wrap p-4 rounded-xl">
         <div className="flex items-center gap-2">
           <HiFilter className="w-4 h-4 text-dark-500" />
           <span className="text-sm text-dark-400">Filter:</span>

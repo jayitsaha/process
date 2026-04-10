@@ -77,7 +77,7 @@ export default function QueriesPage() {
   const resolvedCount = queries.filter((q) => q.status === 'resolved').length;
 
   return (
-    <div>
+    <div style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Queries from Processors"
         description="Respond to queries raised by claims processors"

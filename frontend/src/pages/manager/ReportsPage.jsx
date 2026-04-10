@@ -201,7 +201,7 @@ export default function ReportsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-fade-in print:bg-white print:text-black" ref={printRef}>
+    <div className="space-y-6 animate-fade-in print:bg-white print:text-black" ref={printRef} style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Reports & Analytics"
         description="Comprehensive claims analytics, performance metrics, and AI-generated insights"
@@ -236,7 +236,7 @@ export default function ReportsPage() {
           size="sm"
           onClick={handleGenerateNarrative}
           disabled={narrativeLoading || loading}
-          className="ml-auto"
+          className="ml-auto glow-border-violet btn-shine"
         >
           <HiSparkles className={cn('w-4 h-4', narrativeLoading && 'animate-spin')} />
           {narrativeLoading ? 'Generating...' : 'Generate AI Report'}
@@ -245,7 +245,7 @@ export default function ReportsPage() {
 
       {/* AI Narrative */}
       {narrative && (
-        <div className="relative overflow-hidden rounded-xl border border-accent-violet/20 bg-gradient-to-r from-accent-violet/5 via-accent-teal/5 to-accent-violet/5 p-5 shadow-[0_0_30px_rgba(139,92,246,0.08)]">
+        <div className="relative overflow-hidden rounded-xl border border-accent-violet/20 bg-gradient-to-r from-accent-violet/5 via-accent-teal/5 to-accent-violet/5 p-5 shadow-[0_0_30px_rgba(139,92,246,0.08)] glow-border-teal cyber-corners">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_20%,rgba(139,92,246,0.08),transparent_50%)]" />
           <div className="relative">
             <div className="flex items-center gap-2 mb-3">
@@ -266,7 +266,7 @@ export default function ReportsPage() {
           {/* Row 1: Claims Volume + Approval Rate */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Claims Volume */}
-            <Card className="lg:col-span-2">
+            <Card className="lg:col-span-2 glass-card scan-overlay">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2">
@@ -305,7 +305,7 @@ export default function ReportsPage() {
             </Card>
 
             {/* Approval Rate Pie */}
-            <Card>
+            <Card className="glass-card scan-overlay">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <HiChartPie className="w-4 h-4 text-accent-violet" />
@@ -342,7 +342,7 @@ export default function ReportsPage() {
           {/* Row 2: TAT Distribution + Top Rejection Reasons */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* TAT Distribution */}
-            <Card>
+            <Card className="glass-card scan-overlay">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <HiClock className="w-4 h-4 text-amber-400" />
@@ -367,7 +367,7 @@ export default function ReportsPage() {
             </Card>
 
             {/* Top Rejection Reasons - Horizontal Bar */}
-            <Card>
+            <Card className="glass-card scan-overlay">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <HiExclamation className="w-4 h-4 text-rose-400" />
@@ -398,7 +398,7 @@ export default function ReportsPage() {
           {/* Row 3: Fraud Detection + Fraud Trend */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Fraud Stats */}
-            <Card>
+            <Card className="glass-card scan-overlay">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <HiShieldCheck className="w-4 h-4 text-accent-teal" />
@@ -448,7 +448,7 @@ export default function ReportsPage() {
             </Card>
 
             {/* Fraud Trend */}
-            <Card className="lg:col-span-2">
+            <Card className="lg:col-span-2 glass-card scan-overlay">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <HiTrendingUp className="w-4 h-4 text-amber-400" />
@@ -481,7 +481,7 @@ export default function ReportsPage() {
           </div>
 
           {/* Row 4: Processor Performance Table */}
-          <Card>
+          <Card className="glass-card scan-overlay">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <HiLightningBolt className="w-4 h-4 text-accent-violet" />

@@ -32,8 +32,8 @@ function ChatBubble({ message }) {
         className={cn(
           'max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
           isAI
-            ? 'bg-glass-medium backdrop-blur-md border border-white/5 text-dark-200 rounded-tl-sm'
-            : 'bg-gradient-to-r from-accent-teal to-teal-600 text-white rounded-tr-sm shadow-lg'
+            ? 'bg-dark-800/60 backdrop-blur-md border border-white/[0.05] text-dark-200 rounded-tl-sm shadow-glass'
+            : 'bg-gradient-to-r from-accent-teal/80 to-teal-600/80 backdrop-blur-sm text-white rounded-tr-sm shadow-glow-teal'
         )}
       >
         {message.content && message.content !== '__PROCESSING__' && message.content.includes('**') ? (

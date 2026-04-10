@@ -160,7 +160,7 @@ export default function EscalationsPage() {
   const slaBreach = escalations.filter(c => c.slaBreached).length;
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in" style={{ animation: 'fadeUp 0.5s ease-out' }}>
       <PageHeader
         title="Escalations"
         description="Review and resolve escalated claims requiring managerial attention"
@@ -224,7 +224,8 @@ export default function EscalationsPage() {
               <div
                 key={claimId}
                 className={cn(
-                  'glass overflow-hidden transition-all duration-300',
+                  'glass-card overflow-hidden transition-all duration-300',
+                  priority === 'high' ? 'border-l-2 border-l-rose-500' : priority === 'medium' ? 'border-l-2 border-l-amber-500' : 'border-l-2 border-l-blue-500',
                   isExpanded && 'border-accent-teal/20',
                   claim.slaBreached && 'border-rose-500/20'
                 )}
