@@ -4,6 +4,67 @@ import { assistantChat } from '../../api/claims';
 import { cn } from '../../lib/utils';
 import Button from '../ui/Button';
 
+function renderInline(text) {
+  const parts = [];
+  let remaining = text;
+  let key = 0;
+  const inlineRe = /(\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`)/;
+  while (remaining) {
+    const m = remaining.match(inlineRe);
+    if (!m) { parts.push(remaining); break; }
+    if (m.index > 0) parts.push(remaining.slice(0, m.index));
+    if (m[2]) parts.push(<strong key={key++} className="font-semibold text-dark-100">{m[2]}</strong>);
+    else if (m[3]) parts.push(<em key={key++}>{m[3]}</em>);
+    else if (m[4]) parts.push(<code key={key++} className="px-1 py-0.5 bg-dark-600 rounded text-xs font-mono">{m[4]}</code>);
+    remaining = remaining.slice(m.index + m[0].length);
+  }
+  return parts;
+}
+
+function SimpleMarkdown({ text }) {
+  const lines = text.split('\n');
+  const elements = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // Empty line → spacer
+    if (!trimmed) { elements.push(<div key={i} className="h-1.5" />); i++; continue; }
+
+    // Heading
+    const hMatch = trimmed.match(/^(#{1,3})\s+(.+)/);
+    if (hMatch) {
+      const level = hMatch[1].length;
+      const cls = level === 1 ? 'text-base font-bold text-dark-50 mt-2 mb-1' : level === 2 ? 'text-sm font-bold text-dark-100 mt-2 mb-0.5' : 'text-sm font-semibold text-dark-100 mt-1.5 mb-0.5';
+      elements.push(<div key={i} className={cls}>{renderInline(hMatch[2])}</div>);
+      i++; continue;
+    }
+
+    // List item (*, -, +, or numbered)
+    const liMatch = trimmed.match(/^([*\-+]|\d+\.)\s+(.+)/);
+    if (liMatch) {
+      const items = [];
+      while (i < lines.length) {
+        const li = lines[i].trim();
+        const m = li.match(/^([*\-+]|\d+\.)\s+(.+)/);
+        if (!m) break;
+        items.push(<li key={i} className="ml-4 pl-1">{renderInline(m[2])}</li>);
+        i++;
+      }
+      elements.push(<ul key={`ul-${i}`} className="list-disc space-y-0.5 my-0.5">{items}</ul>);
+      continue;
+    }
+
+    // Normal paragraph
+    elements.push(<p key={i} className="my-0.5">{renderInline(trimmed)}</p>);
+    i++;
+  }
+
+  return <div className="space-y-0">{elements}</div>;
+}
+
 function MessageBubble({ message }) {
   const isUser = message.role === 'user';
   return (
@@ -20,7 +81,7 @@ function MessageBubble({ message }) {
           ? 'bg-accent-teal/15 text-dark-100 rounded-tr-sm'
           : 'bg-dark-700 text-dark-200 rounded-tl-sm'
       )}>
-        {message.content}
+        {isUser ? message.content : <SimpleMarkdown text={message.content} />}
       </div>
     </div>
   );
@@ -59,8 +120,10 @@ export default function AIAssistantPanel({ open, onClose, claimId }) {
     setSending(true);
 
     try {
-      const res = await assistantChat({ claimId, message: userMessage.content });
-      const reply = res.data?.reply || res.reply || res.data?.message || res.message || 'I apologize, I could not process that request. Please try again.';
+      // Send conversation history (exclude the initial greeting) so the LLM has context
+      const history = messages.filter(m => m !== messages[0]).map(m => ({ role: m.role, content: m.content }));
+      const res = await assistantChat({ claimId, message: userMessage.content, conversationHistory: history });
+      const reply = res.data?.message || res.data?.reply || res.data?.response || res.message || 'I apologize, I could not process that request. Please try again.';
       setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
     } catch (err) {
       setMessages(prev => [...prev, {

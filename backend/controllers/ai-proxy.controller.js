@@ -7,36 +7,69 @@ const { AI_SERVICE_URL } = require('../config/env');
 // ---------- assistantChat ----------
 exports.assistantChat = async (req, res) => {
   try {
-    const { message, context, conversationHistory } = req.body;
+    const { message, claimId, conversationHistory } = req.body;
     if (!message) return ApiResponse.error(res, 'Message is required', 400);
 
-    // Build context with user info and role
-    const enrichedContext = {
-      ...context,
-      userRole: req.user.role,
-      userName: req.user.name,
-      userId: req.user._id.toString(),
-      insurerId: req.user.insurerId?.toString(),
-    };
+    // Fetch full claim with populated references
+    let claimContext = {};
+    let policyConfig = {};
+    if (claimId) {
+      const ClaimDocument = require('../models/ClaimDocument');
+      const PolicyConfig = require('../models/PolicyConfig');
+
+      const claim = await Claim.findById(claimId)
+        .populate('insurerId', 'name code')
+        .populate('hospitalId', 'name city rohiniCode')
+        .populate('policyProductId', 'name planVariant sumInsured')
+        .populate('memberId', 'fullName memberId policyNumber dateOfBirth gender')
+        .populate('assignedProcessorId', 'name')
+        .lean();
+
+      if (claim) {
+        const docs = await ClaimDocument.find({ claimId }).select('docType fileName extractedFields aiClassification').lean();
+        const pc = claim.policyProductId
+          ? await PolicyConfig.findOne({ policyProductId: claim.policyProductId._id }).lean()
+          : null;
+
+        claimContext = {
+          claimNumber: claim.claimNumber,
+          phase: claim.phase,
+          status: claim.status,
+          insurer: claim.insurerId,
+          hospital: claim.hospitalId,
+          policyProduct: claim.policyProductId,
+          member: claim.memberId,
+          patientInfo: claim.patientInfo,
+          clinicalInfo: claim.clinicalInfo,
+          financialInfo: claim.financialInfo,
+          aiResults: claim.aiResults,
+          sla: claim.sla,
+          decision: claim.decision,
+          documents: docs,
+        };
+        if (pc) policyConfig = pc;
+      }
+    }
 
     try {
-      const aiResponse = await axios.post(`${AI_SERVICE_URL}/api/assistant/chat`, {
-        message,
-        context: enrichedContext,
-        conversationHistory: conversationHistory || [],
+      const aiResponse = await axios.post(`${AI_SERVICE_URL}/api/ai/chat/assistant`, {
+        messages: [
+          ...(conversationHistory || []),
+          { role: 'user', content: message },
+        ],
+        claimContext,
+        policyConfig,
       });
 
+      const aiMsg = aiResponse.data?.data?.message || aiResponse.data?.message || '';
       return ApiResponse.success(res, {
-        response: aiResponse.data.response,
-        actions: aiResponse.data.actions || [],
-        metadata: aiResponse.data.metadata || {},
+        message: aiMsg,
+        latency_ms: aiResponse.data?.data?.latency_ms || 0,
       });
     } catch (aiErr) {
       console.error('AI assistant error:', aiErr.message);
       return ApiResponse.success(res, {
-        response: 'I apologize, the AI assistant is currently unavailable. Please try again shortly or use the manual tools.',
-        actions: [],
-        metadata: { error: true },
+        message: 'I apologize, the AI assistant is currently unavailable. Please try again shortly or use the manual tools.',
       });
     }
   } catch (error) {
