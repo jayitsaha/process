@@ -1,0 +1,11 @@
+[
+  { "email": "admin@starhealth.in", "name": "Priya Sharma", "role": "insurer_admin", "insurer": "Star Health and Allied Insurance" },
+  { "email": "admin@hdfcergo.com", "name": "Rajesh Khanna", "role": "insurer_admin", "insurer": "HDFC ERGO General Insurance" },
+  { "email": "admin@nivabupa.com", "name": "Anjali Menon", "role": "insurer_admin", "insurer": "Niva Bupa Health Insurance" },
+  { "email": "intake1@claimflow.ai", "name": "Suresh Kumar", "role": "tpa_intake" },
+  { "email": "intake2@claimflow.ai", "name": "Meena Devi", "role": "tpa_intake" },
+  { "email": "proc1@claimflow.ai", "name": "Arjun Singh", "role": "tpa_processor" },
+  { "email": "proc2@claimflow.ai", "name": "Deepa Nair", "role": "tpa_processor" },
+  { "email": "proc3@claimflow.ai", "name": "Vikram Patel", "role": "tpa_processor" },
+  { "email": "manager@claimflow.ai", "name": "Kavitha Reddy", "role": "tpa_manager" }
+]

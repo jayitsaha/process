@@ -1,0 +1,12 @@
+{
+  "FR001": { "id": "FR001", "name": "Duplicate Claim", "severity": "high", "description": "Same patient + hospital + diagnosis within 30 days" },
+  "FR002": { "id": "FR002", "name": "Amount Anomaly", "severity": "high", "description": "Claimed amount > 3x average for procedure" },
+  "FR003": { "id": "FR003", "name": "Frequency Abuse", "severity": "medium", "description": "Same patient > 3 claims in 90 days" },
+  "FR004": { "id": "FR004", "name": "ICD-CPT Mismatch", "severity": "medium", "description": "Diagnosis code does not match procedure codes" },
+  "FR005": { "id": "FR005", "name": "Hospital Billing Pattern", "severity": "medium", "description": "Hospital billing > 2x peer average" },
+  "FR006": { "id": "FR006", "name": "OCR Confidence Low", "severity": "low", "description": "OmniOCR confidence < 0.7" },
+  "FR007": { "id": "FR007", "name": "Patient Identity Mismatch", "severity": "high", "description": "Patient details on documents don't match member records" },
+  "FR008": { "id": "FR008", "name": "Pre-Auth Variance", "severity": "medium", "description": "Final claim > 150% of pre-auth approved" },
+  "FR009": { "id": "FR009", "name": "Weekend/Holiday Admission", "severity": "low", "description": "Non-emergency admission on weekend/holiday" },
+  "FR010": { "id": "FR010", "name": "Length of Stay Anomaly", "severity": "medium", "description": "LOS > 2x average for procedure" }
+}

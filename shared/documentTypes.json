@@ -1,0 +1,15 @@
+{
+  "HOSPITAL_BILL": "hospital_bill",
+  "DISCHARGE_SUMMARY": "discharge_summary",
+  "INVESTIGATION_REPORT": "investigation_report",
+  "PRESCRIPTION": "prescription",
+  "ID_PROOF": "id_proof",
+  "POLICY_CARD": "policy_card",
+  "REFERRAL_LETTER": "referral_letter",
+  "PRE_AUTH_FORM": "pre_auth_form",
+  "CLAIM_FORM": "claim_form",
+  "FIR_COPY": "fir_copy",
+  "MEDICO_LEGAL_REPORT": "medico_legal_report",
+  "OTHER": "other",
+  "UNCLASSIFIED": "unclassified"
+}

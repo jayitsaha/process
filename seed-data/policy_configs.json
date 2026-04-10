@@ -1,0 +1,287 @@
+[
+  {
+    "productName": "Star Comprehensive",
+    "insurerName": "Star Health and Allied Insurance",
+    "policyType": "individual",
+    "rules": {
+      "sumInsuredTiers": [
+        { "tierName": "Basic", "minAmount": 300000, "maxAmount": 300000 },
+        { "tierName": "Standard", "minAmount": 500000, "maxAmount": 500000 },
+        { "tierName": "Enhanced", "minAmount": 1000000, "maxAmount": 1000000 },
+        { "tierName": "Premium", "minAmount": 1500000, "maxAmount": 1500000 },
+        { "tierName": "Supreme", "minAmount": 2500000, "maxAmount": 2500000 }
+      ],
+      "roomRentLimits": [
+        { "tierName": "Basic", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Standard", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Enhanced", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Premium", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Supreme", "limitType": "no_limit", "value": 0, "icuMultiplier": 1 }
+      ],
+      "coPay": [
+        { "condition": "Age above 60 years", "percentage": 10 },
+        { "condition": "Age above 70 years", "percentage": 20 },
+        { "condition": "Non-network hospital", "percentage": 15 },
+        { "condition": "Pre-existing disease (first 4 years)", "percentage": 50 }
+      ],
+      "waitingPeriods": [
+        { "condition": "Initial waiting period", "durationMonths": 1, "details": "No coverage for first 30 days from policy inception except accidents" },
+        { "condition": "Specific diseases", "durationMonths": 24, "details": "Cataract, hernia, benign prostatic hypertrophy, joint replacement, sinusitis, internal tumors, cysts, polyps, fistula, piles, tonsillectomy, gallbladder stones, kidney stones, gout, rheumatism" },
+        { "condition": "Pre-existing conditions", "durationMonths": 48, "details": "All pre-existing diseases and conditions disclosed at the time of proposal" },
+        { "condition": "Maternity", "durationMonths": 36, "details": "Maternity benefits including normal and cesarean delivery, pre-natal and post-natal expenses" }
+      ],
+      "exclusions": [
+        { "code": "EX-001", "description": "Cosmetic or aesthetic treatment unless necessitated by accident", "category": "permanent" },
+        { "code": "EX-002", "description": "Dental treatment or surgery unless requiring hospitalization", "category": "permanent" },
+        { "code": "EX-003", "description": "Infertility and assisted reproduction treatments including IVF", "category": "permanent" },
+        { "code": "EX-004", "description": "War, invasion, act of foreign enemy, terrorism", "category": "permanent" },
+        { "code": "EX-005", "description": "Self-inflicted injuries or attempted suicide", "category": "permanent" },
+        { "code": "EX-006", "description": "Treatment arising from alcohol or drug abuse", "category": "permanent" },
+        { "code": "EX-007", "description": "Congenital external diseases, defects, or anomalies", "category": "permanent" },
+        { "code": "EX-008", "description": "Non-allopathic treatments (AYUSH covered under separate benefit)", "category": "conditional" },
+        { "code": "EX-009", "description": "Vitamins, tonics, food supplements, and vaccines unless part of treatment", "category": "permanent" },
+        { "code": "EX-010", "description": "Obesity treatment and related procedures", "category": "permanent" },
+        { "code": "EX-011", "description": "Sex change or gender reassignment surgery", "category": "permanent" },
+        { "code": "EX-012", "description": "Spectacles, hearing aids, and contact lenses", "category": "permanent" }
+      ],
+      "subLimits": [
+        { "procedureCategory": "Cataract surgery", "maxAmount": 40000, "percentage": null, "details": "Per eye, including lens cost" },
+        { "procedureCategory": "Knee replacement", "maxAmount": 250000, "percentage": null, "details": "Per knee, unilateral" },
+        { "procedureCategory": "Hip replacement", "maxAmount": 275000, "percentage": null, "details": "Per hip, unilateral" },
+        { "procedureCategory": "Maternity - Normal delivery", "maxAmount": 50000, "percentage": null, "details": "Including pre-natal and post-natal" },
+        { "procedureCategory": "Maternity - Cesarean delivery", "maxAmount": 75000, "percentage": null, "details": "Including pre-natal and post-natal" },
+        { "procedureCategory": "AYUSH treatment", "maxAmount": null, "percentage": 25, "details": "Up to 25% of sum insured" },
+        { "procedureCategory": "Ambulance charges", "maxAmount": 2500, "percentage": null, "details": "Per hospitalization" },
+        { "procedureCategory": "Modern treatment methods", "maxAmount": null, "percentage": 50, "details": "Up to 50% of sum insured for robotic surgery, stem cell therapy, etc." }
+      ],
+      "daycareProcedures": [
+        { "code": "DC-001", "name": "Dialysis", "maxAmount": 15000 },
+        { "code": "DC-002", "name": "Chemotherapy", "maxAmount": 50000 },
+        { "code": "DC-003", "name": "Radiotherapy", "maxAmount": 40000 },
+        { "code": "DC-004", "name": "Cataract surgery (Phaco)", "maxAmount": 40000 },
+        { "code": "DC-005", "name": "Lithotripsy", "maxAmount": 35000 },
+        { "code": "DC-006", "name": "Coronary angiography", "maxAmount": 25000 },
+        { "code": "DC-007", "name": "Tonsillectomy", "maxAmount": 20000 },
+        { "code": "DC-008", "name": "Sinusitis surgery (FESS)", "maxAmount": 30000 },
+        { "code": "DC-009", "name": "Dental surgery under GA", "maxAmount": 25000 },
+        { "code": "DC-010", "name": "Hysteroscopy", "maxAmount": 20000 }
+      ],
+      "preAuthRequirements": {
+        "mandatoryForAll": false,
+        "bypassThreshold": 50000,
+        "documentsRequired": ["pre_auth_form", "id_proof", "policy_card", "hospital_bill", "prescription"]
+      },
+      "claimDocumentChecklist": {
+        "preAuth": [
+          { "docType": "pre_auth_form", "mandatory": true },
+          { "docType": "id_proof", "mandatory": true },
+          { "docType": "policy_card", "mandatory": true },
+          { "docType": "prescription", "mandatory": true },
+          { "docType": "investigation_report", "mandatory": false },
+          { "docType": "referral_letter", "mandatory": false }
+        ],
+        "finalClaim": [
+          { "docType": "claim_form", "mandatory": true },
+          { "docType": "hospital_bill", "mandatory": true },
+          { "docType": "discharge_summary", "mandatory": true },
+          { "docType": "investigation_report", "mandatory": true },
+          { "docType": "prescription", "mandatory": true },
+          { "docType": "id_proof", "mandatory": true },
+          { "docType": "policy_card", "mandatory": false },
+          { "docType": "fir_copy", "mandatory": false },
+          { "docType": "medico_legal_report", "mandatory": false }
+        ]
+      }
+    }
+  },
+  {
+    "productName": "HDFC Optima Secure",
+    "insurerName": "HDFC ERGO General Insurance",
+    "policyType": "family_floater",
+    "rules": {
+      "sumInsuredTiers": [
+        { "tierName": "Silver", "minAmount": 300000, "maxAmount": 300000 },
+        { "tierName": "Gold", "minAmount": 500000, "maxAmount": 500000 },
+        { "tierName": "Platinum", "minAmount": 1000000, "maxAmount": 1000000 },
+        { "tierName": "Titanium", "minAmount": 1500000, "maxAmount": 1500000 },
+        { "tierName": "Diamond", "minAmount": 2500000, "maxAmount": 2500000 }
+      ],
+      "roomRentLimits": [
+        { "tierName": "Silver", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Gold", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Platinum", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Titanium", "limitType": "no_limit", "value": 0, "icuMultiplier": 1 },
+        { "tierName": "Diamond", "limitType": "no_limit", "value": 0, "icuMultiplier": 1 }
+      ],
+      "coPay": [
+        { "condition": "Age above 55 years", "percentage": 10 },
+        { "condition": "Age above 65 years", "percentage": 20 },
+        { "condition": "Non-network hospital", "percentage": 20 },
+        { "condition": "Room upgrade beyond entitlement", "percentage": 100 }
+      ],
+      "waitingPeriods": [
+        { "condition": "Initial waiting period", "durationMonths": 1, "details": "30 days waiting period from policy start; accidents covered from day one" },
+        { "condition": "Specific diseases", "durationMonths": 24, "details": "Cataract, hernia, BPH, joint replacement, sinusitis, internal tumors, polyps, fistula, hemorrhoids, tonsils, gallstones, kidney stones, gout, arthritis" },
+        { "condition": "Pre-existing conditions", "durationMonths": 36, "details": "All pre-existing diseases covered after 36 continuous months" },
+        { "condition": "Maternity", "durationMonths": 24, "details": "Normal delivery Rs. 35,000; Cesarean Rs. 50,000 after 24 months of continuous coverage" }
+      ],
+      "exclusions": [
+        { "code": "EX-001", "description": "Cosmetic surgery and plastic surgery unless necessitated by an accident or burn", "category": "permanent" },
+        { "code": "EX-002", "description": "Dental treatment unless requiring hospitalization", "category": "permanent" },
+        { "code": "EX-003", "description": "Infertility treatments, IVF, IUI, surrogacy", "category": "permanent" },
+        { "code": "EX-004", "description": "War, nuclear weapons, terrorism", "category": "permanent" },
+        { "code": "EX-005", "description": "Self-inflicted injuries", "category": "permanent" },
+        { "code": "EX-006", "description": "Substance abuse and related consequences", "category": "permanent" },
+        { "code": "EX-007", "description": "Congenital anomalies unless manifested after 18 years", "category": "conditional" },
+        { "code": "EX-008", "description": "HIV/AIDS unless acquired through blood transfusion or occupational exposure", "category": "conditional" },
+        { "code": "EX-009", "description": "Dietary supplements, vitamins, and health foods", "category": "permanent" },
+        { "code": "EX-010", "description": "Bariatric and weight loss surgery", "category": "permanent" },
+        { "code": "EX-011", "description": "Experimental or unproven treatment", "category": "permanent" },
+        { "code": "EX-012", "description": "Refractive error correction including LASIK", "category": "permanent" }
+      ],
+      "subLimits": [
+        { "procedureCategory": "Cataract surgery", "maxAmount": 40000, "percentage": null, "details": "Per eye, includes IOL and procedure cost" },
+        { "procedureCategory": "Knee replacement", "maxAmount": 250000, "percentage": null, "details": "Per knee, includes implant cost" },
+        { "procedureCategory": "Hip replacement", "maxAmount": 300000, "percentage": null, "details": "Per hip, includes implant cost" },
+        { "procedureCategory": "Maternity - Normal", "maxAmount": 35000, "percentage": null, "details": "Normal delivery all-inclusive" },
+        { "procedureCategory": "Maternity - Cesarean", "maxAmount": 50000, "percentage": null, "details": "C-section all-inclusive" },
+        { "procedureCategory": "AYUSH treatment", "maxAmount": null, "percentage": 20, "details": "Ayurveda, Yoga, Unani, Siddha, Homeopathy up to 20% of SI" },
+        { "procedureCategory": "Ambulance", "maxAmount": 3000, "percentage": null, "details": "Road ambulance per hospitalization" },
+        { "procedureCategory": "Domiciliary hospitalization", "maxAmount": null, "percentage": 10, "details": "Up to 10% of SI per policy year" }
+      ],
+      "daycareProcedures": [
+        { "code": "DC-001", "name": "Dialysis", "maxAmount": 18000 },
+        { "code": "DC-002", "name": "Chemotherapy session", "maxAmount": 60000 },
+        { "code": "DC-003", "name": "Radiotherapy session", "maxAmount": 45000 },
+        { "code": "DC-004", "name": "Cataract surgery", "maxAmount": 40000 },
+        { "code": "DC-005", "name": "Lithotripsy (ESWL)", "maxAmount": 40000 },
+        { "code": "DC-006", "name": "Coronary angiography", "maxAmount": 30000 },
+        { "code": "DC-007", "name": "Tonsillectomy", "maxAmount": 22000 },
+        { "code": "DC-008", "name": "Endoscopic sinus surgery", "maxAmount": 35000 },
+        { "code": "DC-009", "name": "Varicose vein laser treatment", "maxAmount": 50000 },
+        { "code": "DC-010", "name": "Arthroscopy (diagnostic)", "maxAmount": 45000 }
+      ],
+      "preAuthRequirements": {
+        "mandatoryForAll": true,
+        "bypassThreshold": 0,
+        "documentsRequired": ["pre_auth_form", "id_proof", "policy_card", "hospital_bill", "prescription", "investigation_report"]
+      },
+      "claimDocumentChecklist": {
+        "preAuth": [
+          { "docType": "pre_auth_form", "mandatory": true },
+          { "docType": "id_proof", "mandatory": true },
+          { "docType": "policy_card", "mandatory": true },
+          { "docType": "prescription", "mandatory": true },
+          { "docType": "investigation_report", "mandatory": true },
+          { "docType": "referral_letter", "mandatory": false }
+        ],
+        "finalClaim": [
+          { "docType": "claim_form", "mandatory": true },
+          { "docType": "hospital_bill", "mandatory": true },
+          { "docType": "discharge_summary", "mandatory": true },
+          { "docType": "investigation_report", "mandatory": true },
+          { "docType": "prescription", "mandatory": true },
+          { "docType": "id_proof", "mandatory": true },
+          { "docType": "policy_card", "mandatory": true },
+          { "docType": "fir_copy", "mandatory": false },
+          { "docType": "medico_legal_report", "mandatory": false }
+        ]
+      }
+    }
+  },
+  {
+    "productName": "Niva ReAssure 2.0",
+    "insurerName": "Niva Bupa Health Insurance",
+    "policyType": "individual",
+    "rules": {
+      "sumInsuredTiers": [
+        { "tierName": "Essential", "minAmount": 300000, "maxAmount": 300000 },
+        { "tierName": "Comfort", "minAmount": 500000, "maxAmount": 500000 },
+        { "tierName": "Elite", "minAmount": 1000000, "maxAmount": 1000000 },
+        { "tierName": "Prestige", "minAmount": 1500000, "maxAmount": 1500000 },
+        { "tierName": "Pinnacle", "minAmount": 2500000, "maxAmount": 2500000 }
+      ],
+      "roomRentLimits": [
+        { "tierName": "Essential", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Comfort", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Elite", "limitType": "percentage", "value": 1, "icuMultiplier": 2 },
+        { "tierName": "Prestige", "limitType": "no_limit", "value": 0, "icuMultiplier": 1 },
+        { "tierName": "Pinnacle", "limitType": "no_limit", "value": 0, "icuMultiplier": 1 }
+      ],
+      "coPay": [
+        { "condition": "Age above 60 years", "percentage": 10 },
+        { "condition": "Age above 70 years", "percentage": 15 },
+        { "condition": "Non-network hospital", "percentage": 20 },
+        { "condition": "Silver-tier pre-existing disease claims", "percentage": 50 }
+      ],
+      "waitingPeriods": [
+        { "condition": "Initial waiting period", "durationMonths": 1, "details": "No claims for first 30 days except for accidental injuries" },
+        { "condition": "Specific diseases", "durationMonths": 24, "details": "Cataract, ENT disorders, hernia, BPH, joint replacement, stones, fistula, piles, varicose veins, internal tumors" },
+        { "condition": "Pre-existing conditions", "durationMonths": 36, "details": "All declared pre-existing diseases covered after continuous 36 months" },
+        { "condition": "Maternity", "durationMonths": 36, "details": "Normal delivery Rs. 40,000; Cesarean Rs. 60,000 subject to 36 months continuous coverage" }
+      ],
+      "exclusions": [
+        { "code": "EX-001", "description": "Cosmetic, aesthetic, and plastic surgery unless for reconstruction post-accident", "category": "permanent" },
+        { "code": "EX-002", "description": "Dental treatment unless arising from accidental injury", "category": "permanent" },
+        { "code": "EX-003", "description": "Infertility investigation and treatment", "category": "permanent" },
+        { "code": "EX-004", "description": "War, riots, nuclear contamination, acts of terrorism", "category": "permanent" },
+        { "code": "EX-005", "description": "Intentional self-injury and suicide attempt", "category": "permanent" },
+        { "code": "EX-006", "description": "Injury or illness due to intoxication or substance abuse", "category": "permanent" },
+        { "code": "EX-007", "description": "Congenital external diseases and defects", "category": "permanent" },
+        { "code": "EX-008", "description": "Treatment for obesity, weight control programs, and bariatric surgery", "category": "permanent" },
+        { "code": "EX-009", "description": "Health supplements, vitamins, tonics, and similar products", "category": "permanent" },
+        { "code": "EX-010", "description": "Sex change treatments and hormone replacement for gender reassignment", "category": "permanent" },
+        { "code": "EX-011", "description": "Experimental, investigational, or unproven treatments", "category": "permanent" },
+        { "code": "EX-012", "description": "Corrective eyesight procedures including LASIK and PRK", "category": "permanent" }
+      ],
+      "subLimits": [
+        { "procedureCategory": "Cataract surgery", "maxAmount": 40000, "percentage": null, "details": "Per eye, includes lens and procedure" },
+        { "procedureCategory": "Knee replacement", "maxAmount": 250000, "percentage": null, "details": "Per knee, total knee replacement" },
+        { "procedureCategory": "Hip replacement", "maxAmount": 250000, "percentage": null, "details": "Per hip, total hip replacement" },
+        { "procedureCategory": "Maternity - Normal delivery", "maxAmount": 40000, "percentage": null, "details": "All-inclusive normal delivery" },
+        { "procedureCategory": "Maternity - Cesarean delivery", "maxAmount": 60000, "percentage": null, "details": "All-inclusive C-section" },
+        { "procedureCategory": "AYUSH treatment", "maxAmount": null, "percentage": 25, "details": "Covered up to 25% of sum insured per policy period" },
+        { "procedureCategory": "Ambulance charges", "maxAmount": 3000, "percentage": null, "details": "Per hospitalization, road ambulance only" },
+        { "procedureCategory": "Modern treatments", "maxAmount": null, "percentage": 50, "details": "Robotic surgery, stem cell therapy, balloon sinuplasty, deep brain stimulation, etc." }
+      ],
+      "daycareProcedures": [
+        { "code": "DC-001", "name": "Hemodialysis", "maxAmount": 16000 },
+        { "code": "DC-002", "name": "Chemotherapy cycle", "maxAmount": 55000 },
+        { "code": "DC-003", "name": "Radiotherapy session", "maxAmount": 42000 },
+        { "code": "DC-004", "name": "Phacoemulsification (cataract)", "maxAmount": 40000 },
+        { "code": "DC-005", "name": "ESWL (lithotripsy)", "maxAmount": 38000 },
+        { "code": "DC-006", "name": "Coronary angiography", "maxAmount": 28000 },
+        { "code": "DC-007", "name": "Tonsillectomy", "maxAmount": 22000 },
+        { "code": "DC-008", "name": "FESS (sinus surgery)", "maxAmount": 32000 },
+        { "code": "DC-009", "name": "Upper GI endoscopy with biopsy", "maxAmount": 15000 },
+        { "code": "DC-010", "name": "Colonoscopy with polypectomy", "maxAmount": 25000 }
+      ],
+      "preAuthRequirements": {
+        "mandatoryForAll": false,
+        "bypassThreshold": 25000,
+        "documentsRequired": ["pre_auth_form", "id_proof", "policy_card", "prescription"]
+      },
+      "claimDocumentChecklist": {
+        "preAuth": [
+          { "docType": "pre_auth_form", "mandatory": true },
+          { "docType": "id_proof", "mandatory": true },
+          { "docType": "policy_card", "mandatory": true },
+          { "docType": "prescription", "mandatory": true },
+          { "docType": "investigation_report", "mandatory": false },
+          { "docType": "referral_letter", "mandatory": false }
+        ],
+        "finalClaim": [
+          { "docType": "claim_form", "mandatory": true },
+          { "docType": "hospital_bill", "mandatory": true },
+          { "docType": "discharge_summary", "mandatory": true },
+          { "docType": "investigation_report", "mandatory": true },
+          { "docType": "prescription", "mandatory": true },
+          { "docType": "id_proof", "mandatory": true },
+          { "docType": "policy_card", "mandatory": false },
+          { "docType": "fir_copy", "mandatory": false },
+          { "docType": "medico_legal_report", "mandatory": false }
+        ]
+      }
+    }
+  }
+]

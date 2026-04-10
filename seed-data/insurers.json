@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Star Health and Allied Insurance",
+    "irdaiRegistration": "IRDA/HLT/STAR/137/2006",
+    "registeredAddress": "No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai - 600034",
+    "contactEmail": "claims@starhealth.in",
+    "contactPhone": "044-28288800",
+    "status": "active",
+    "settings": { "autoApproveThreshold": 50000, "minFraudScoreForEscalation": 70, "escalationAmountThreshold": 500000 }
+  },
+  {
+    "name": "HDFC ERGO General Insurance",
+    "irdaiRegistration": "IRDA/HLT/HDFC/146/2008",
+    "registeredAddress": "1st Floor, HDFC House, 165-166 Backbay Reclamation, H.T. Parekh Marg, Mumbai - 400020",
+    "contactEmail": "claims@hdfcergo.com",
+    "contactPhone": "022-61466666",
+    "status": "active",
+    "settings": { "autoApproveThreshold": 75000, "minFraudScoreForEscalation": 65, "escalationAmountThreshold": 300000 }
+  },
+  {
+    "name": "Niva Bupa Health Insurance",
+    "irdaiRegistration": "IRDA/HLT/NIVA/160/2012",
+    "registeredAddress": "3rd Floor, Cyber Green, Tower C, DLF Phase-III, Gurugram - 122002",
+    "contactEmail": "claims@nivabupa.com",
+    "contactPhone": "0124-6285900",
+    "status": "active",
+    "settings": { "autoApproveThreshold": 60000, "minFraudScoreForEscalation": 75, "escalationAmountThreshold": 400000 }
+  }
+]

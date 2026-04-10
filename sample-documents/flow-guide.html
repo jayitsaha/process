@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimFlow AI — Demo Flow Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface-2: #1a2236;
+    --surface-3: #1e293b;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(255,255,255,0.12);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --teal: #14b8a6;
+    --teal-dim: rgba(20,184,166,0.15);
+    --violet: #8b5cf6;
+    --violet-dim: rgba(139,92,246,0.15);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.15);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.15);
+    --rose: #f43f5e;
+    --rose-dim: rgba(244,63,94,0.15);
+    --emerald: #10b981;
+    --emerald-dim: rgba(16,185,129,0.15);
+    --orange: #f97316;
+    --orange-dim: rgba(249,115,22,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 80px 0 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(20,184,166,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(139,92,246,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--teal), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav tabs */
+  .flow-nav {
+    display: flex;
+    gap: 6px;
+    padding: 20px 0 40px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg) 80%, transparent);
+    padding-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flow-nav button {
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .flow-nav button:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .flow-nav button.active {
+    background: var(--teal-dim);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* Flow section */
+  .flow-section {
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .flow-section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Flow header */
+  .flow-header {
+    padding: 32px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .flow-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .flow-header.teal { background: linear-gradient(135deg, rgba(20,184,166,0.08), rgba(20,184,166,0.02)); }
+  .flow-header.violet { background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(139,92,246,0.02)); }
+  .flow-header.blue { background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(59,130,246,0.02)); }
+  .flow-header.amber { background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.02)); }
+  .flow-header.rose { background: linear-gradient(135deg, rgba(244,63,94,0.08), rgba(244,63,94,0.02)); }
+  .flow-header.emerald { background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(16,185,129,0.02)); }
+  .flow-header.orange { background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(249,115,22,0.02)); }
+
+  .flow-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .flow-header .subtitle {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .flow-header .login-info {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .flow-header .login-info .label {
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .flow-header .login-info .cred {
+    color: var(--teal);
+  }
+
+  /* Step card */
+  .step {
+    position: relative;
+    padding-left: 48px;
+    margin-bottom: 28px;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 36px;
+    bottom: -28px;
+    width: 2px;
+    background: var(--border);
+  }
+  .step:last-child::before { display: none; }
+
+  .step-number {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 2px solid;
+  }
+  .step-number.teal { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+  .step-number.violet { background: var(--violet-dim); border-color: var(--violet); color: var(--violet); }
+  .step-number.blue { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+  .step-number.amber { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+  .step-number.rose { background: var(--rose-dim); border-color: var(--rose); color: var(--rose); }
+  .step-number.emerald { background: var(--emerald-dim); border-color: var(--emerald); color: var(--emerald); }
+  .step-number.orange { background: var(--orange-dim); border-color: var(--orange); color: var(--orange); }
+
+  .step-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.2s;
+  }
+  .step-content:hover {
+    border-color: var(--border-hover);
+  }
+  .step-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-content p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  /* Input box */
+  .input-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+  }
+  .input-box .input-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .input-label.type { color: var(--blue); }
+  .input-label.upload { color: var(--amber); }
+  .input-label.click { color: var(--emerald); }
+  .input-label.select { color: var(--violet); }
+  .input-label.auto { color: var(--text-muted); }
+
+  .input-box code {
+    display: block;
+    background: var(--bg);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    color: var(--text);
+    margin-top: 4px;
+    word-break: break-all;
+  }
+  .input-box .file-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--amber-dim);
+    color: var(--amber);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin: 3px 3px 3px 0;
+  }
+  .input-box .file-tag.blue {
+    background: var(--blue-dim);
+    color: var(--blue);
+  }
+
+  /* AI behind scenes */
+  .ai-box {
+    background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(20,184,166,0.06));
+    border: 1px solid rgba(139,92,246,0.15);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .ai-box .ai-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--violet);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ai-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .ai-box li {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    padding: 3px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .ai-box li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+    font-family: monospace;
+  }
+
+  /* Result tag */
+  .result-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .result-tag.approve { background: var(--emerald-dim); color: var(--emerald); }
+  .result-tag.reject { background: var(--rose-dim); color: var(--rose); }
+  .result-tag.review { background: var(--amber-dim); color: var(--amber); }
+  .result-tag.info { background: var(--blue-dim); color: var(--blue); }
+
+  /* Doc table */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.85rem;
+  }
+  .doc-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .doc-table tr:hover td {
+    background: var(--surface-2);
+  }
+  .doc-table .fname {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+  }
+
+  /* Section divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* Chat mockup */
+  .chat-mockup {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    max-width: 500px;
+  }
+  .chat-msg {
+    margin-bottom: 10px;
+    display: flex;
+    gap: 8px;
+  }
+  .chat-msg.ai .bubble {
+    background: var(--surface-2);
+    border-radius: 2px 12px 12px 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    max-width: 85%;
+    border: 1px solid var(--border);
+  }
+  .chat-msg.user {
+    justify-content: flex-end;
+  }
+  .chat-msg.user .bubble {
+    background: var(--teal-dim);
+    border: 1px solid rgba(20,184,166,0.2);
+    border-radius: 12px 2px 12px 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--teal);
+    max-width: 85%;
+  }
+  .chat-msg .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .chat-msg.ai .avatar { background: var(--violet-dim); color: var(--violet); }
+  .chat-msg.user .avatar { background: var(--teal-dim); color: var(--teal); }
+
+  /* Processor view mockup */
+  .review-mockup {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .review-banner {
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .review-banner.approve { background: linear-gradient(90deg, rgba(16,185,129,0.15), transparent); color: var(--emerald); border-bottom: 1px solid rgba(16,185,129,0.15); }
+  .review-banner.review { background: linear-gradient(90deg, rgba(245,158,11,0.15), transparent); color: var(--amber); border-bottom: 1px solid rgba(245,158,11,0.15); }
+  .review-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+  }
+  .review-tabs span {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: default;
+  }
+  .review-tabs span.active {
+    background: var(--surface);
+    color: var(--teal);
+  }
+  .review-body {
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .review-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .review-actions .btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: default;
+    font-family: inherit;
+  }
+  .btn.green { background: var(--emerald-dim); color: var(--emerald); }
+  .btn.blue { background: var(--blue-dim); color: var(--blue); }
+  .btn.red { background: var(--rose-dim); color: var(--rose); }
+  .btn.yellow { background: var(--amber-dim); color: var(--amber); }
+  .btn.orange { background: var(--orange-dim); color: var(--orange); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 60px 0 40px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  footer span {
+    background: linear-gradient(135deg, var(--teal), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <h1>ClaimFlow AI</h1>
+    <p>Complete demo flow guide with every user input, file upload, and AI interaction mapped step-by-step.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Navigation -->
+  <div class="flow-nav">
+    <button class="active" onclick="showFlow('overview')">Overview</button>
+    <button onclick="showFlow('flow1')">Flow 1: Insurer Onboarding</button>
+    <button onclick="showFlow('flow2')">Flow 2: Pre-Auth Claim</button>
+    <button onclick="showFlow('flow3')">Flow 3: Final Claim</button>
+    <button onclick="showFlow('flow4')">Flow 4: Processor Review</button>
+    <button onclick="showFlow('flow5')">Flow 5: Query Cycle</button>
+    <button onclick="showFlow('flow6')">Flow 6: Manager Ops</button>
+    <button onclick="showFlow('docs')">Document Map</button>
+  </div>
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <div class="flow-section active" id="overview">
+    <div class="flow-header teal">
+      <h2>System Overview</h2>
+      <p class="subtitle">4 portals, 4 AI engines, 16 sample documents, end-to-end claims automation</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+      <div class="step-content">
+        <h3>Insurer Admin Portal</h3>
+        <p>Onboard insurance companies via AI chatbot. Upload policy PDFs, AI extracts rules automatically.</p>
+        <div class="login-info"><span class="label">Login:</span> <span class="cred">admin@starhealth.in</span></div>
+      </div>
+      <div class="step-content">
+        <h3>TPA Intake Portal</h3>
+        <p>Submit claims with documents. Track AI pipeline progress. Respond to processor queries.</p>
+        <div class="login-info"><span class="label">Login:</span> <span class="cred">intake1@claimflow.ai</span></div>
+      </div>
+      <div class="step-content">
+        <h3>TPA Processor Portal</h3>
+        <p>Review claims with full AI analysis. Approve, reject, query, or escalate. AI assistant for questions.</p>
+        <div class="login-info"><span class="label">Login:</span> <span class="cred">proc1@claimflow.ai</span></div>
+      </div>
+      <div class="step-content">
+        <h3>TPA Manager Portal</h3>
+        <p>Operational dashboard with live stats. Override decisions, reassign claims, generate AI reports.</p>
+        <div class="login-info"><span class="label">Login:</span> <span class="cred">manager@claimflow.ai</span></div>
+      </div>
+    </div>
+
+    <div class="step-content" style="margin-bottom:24px;">
+      <h3>AI Pipeline (runs on every claim)</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+        <span class="result-tag info">1. OmniOCR &mdash; extracts text from docs</span>
+        <span style="color:var(--text-muted);">&rarr;</span>
+        <span class="result-tag info">2. DocComplete &mdash; classifies & checks completeness</span>
+        <span style="color:var(--text-muted);">&rarr;</span>
+        <span class="result-tag info">3. PolicyBrain &mdash; checks coverage & calculates settlement</span>
+        <span style="color:var(--text-muted);">&rarr;</span>
+        <span class="result-tag info">4. FraudShield &mdash; 10 deterministic fraud rules</span>
+      </div>
+    </div>
+
+    <div class="step-content">
+      <h3>Password for all demo accounts</h3>
+      <div class="input-box">
+        <code>ClaimFlow@2026</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOW 1: INSURER ONBOARDING ==================== -->
+  <div class="flow-section" id="flow1">
+    <div class="flow-header teal">
+      <h2>Flow 1: Insurer Onboarding (AI Chatbot)</h2>
+      <p class="subtitle">Insurance company sets up their policies via a conversational AI agent that extracts rules from PDFs.</p>
+      <div class="login-info">
+        <span class="label">Login as:</span>
+        <span class="cred">admin@starhealth.in</span>
+        <span class="label" style="margin-left:8px">Password:</span>
+        <span class="cred">ClaimFlow@2026</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">1</div>
+      <div class="step-content">
+        <h3>Navigate to Onboarding</h3>
+        <p>After login, go to <strong>Onboarding</strong> from the sidebar, then click <strong>"Add Policy Product"</strong>.</p>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>Sidebar > Onboarding > "Add Policy Product" button</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">2</div>
+      <div class="step-content">
+        <h3>AI asks for company name</h3>
+        <div class="chat-mockup">
+          <div class="chat-msg ai"><div class="avatar">AI</div><div class="bubble">Welcome to ClaimFlow AI onboarding! Let's start with the company details. What is the name of the insurance company?</div></div>
+          <div class="chat-msg user"><div class="bubble">Star Health and Allied Insurance</div><div class="avatar">You</div></div>
+        </div>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>Star Health and Allied Insurance</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">3</div>
+      <div class="step-content">
+        <h3>AI asks for IRDAI registration</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>IRDA/HLT/STAR/137/2006</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">4</div>
+      <div class="step-content">
+        <h3>AI asks for address & contact</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>No.1, New Tank Street, Nungambakkam, Chennai - 600034. Email: claims@starhealth.in, Phone: 044-28288800</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">5</div>
+      <div class="step-content">
+        <h3>AI asks to upload policy PDF</h3>
+        <p>This is where AI extracts 100+ rules from your policy document automatically.</p>
+        <div class="input-box">
+          <div class="input-label upload">&#128206; Upload file in chat</div>
+          <span class="file-tag">star_health_comprehensive_policy.pdf</span>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; AI Processing</div>
+          <ul>
+            <li>PolicyBrain reads the full PDF (10 pages)</li>
+            <li>Extracts: sum insured tiers, room rent limits, co-pay rules</li>
+            <li>Extracts: waiting periods, exclusions, sub-limits</li>
+            <li>Extracts: document checklists for pre-auth & final claims</li>
+            <li>Presents structured rules for your review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">6</div>
+      <div class="step-content">
+        <h3>Review extracted rules</h3>
+        <p>AI shows the extracted rules in a structured format. Review and edit if needed.</p>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>Looks good, confirm the rules</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">7</div>
+      <div class="step-content">
+        <h3>Configuration</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>Auto-approve threshold: 50000, Fraud escalation score: 70, Escalation amount: 500000</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">8</div>
+      <div class="step-content">
+        <h3>Hospital network</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>Add all 10 hospitals to the network</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">9</div>
+      <div class="step-content">
+        <h3>Upload member data</h3>
+        <div class="input-box">
+          <div class="input-label upload">&#128206; Upload file in chat</div>
+          <span class="file-tag">members_star_health.csv</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number teal">10</div>
+      <div class="step-content">
+        <h3>Confirm & activate</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in chat</div>
+          <code>Confirm</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; System action</div>
+          <ul>
+            <li>Insurer status &rarr; ACTIVE</li>
+            <li>Policy product created with extracted rules</li>
+            <li>10 members imported</li>
+            <li>Hospital network linked</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOW 2: PRE-AUTH CLAIM ==================== -->
+  <div class="flow-section" id="flow2">
+    <div class="flow-header blue">
+      <h2>Flow 2: Submit Pre-Auth Claim (Ramesh Gupta &mdash; Cardiac)</h2>
+      <p class="subtitle">Intake operator submits a pre-authorization request. AI pipeline processes all documents and assigns to a processor.</p>
+      <div class="login-info">
+        <span class="label">Login as:</span>
+        <span class="cred">intake1@claimflow.ai</span>
+        <span class="label" style="margin-left:8px">Password:</span>
+        <span class="cred">ClaimFlow@2026</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">1</div>
+      <div class="step-content">
+        <h3>Navigate to Submit Claim</h3>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>Sidebar > "Submit Claim"</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">2</div>
+      <div class="step-content">
+        <h3>Select Insurer</h3>
+        <div class="input-box">
+          <div class="input-label select">&#9660; Select from dropdown</div>
+          <code>Star Health and Allied Insurance</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">3</div>
+      <div class="step-content">
+        <h3>Search & select hospital</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type to search</div>
+          <code>Apollo</code>
+          <div class="input-label select" style="margin-top:8px">&#9660; Select</div>
+          <code>Apollo Hospitals Greams Road, Chennai</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">4</div>
+      <div class="step-content">
+        <h3>Select claim type</h3>
+        <div class="input-box">
+          <div class="input-label click">&#9679; Radio button</div>
+          <code>Pre-Auth Request</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">5</div>
+      <div class="step-content">
+        <h3>Upload documents (drag & drop)</h3>
+        <p>Drag all 3 files into the upload zone, or click to browse.</p>
+        <div class="input-box">
+          <div class="input-label upload">&#128206; Upload files (drag & drop all 3)</div>
+          <div style="margin-top:6px;">
+            <span class="file-tag">preauth_form_ramesh_cardiac.pdf</span>
+            <span class="file-tag">apollo_hospital_bill_cardiac.pdf</span>
+            <span class="file-tag">aadhaar_ramesh_gupta.pdf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">6</div>
+      <div class="step-content">
+        <h3>Submit to Pipeline</h3>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>"Submit to Pipeline" button</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; AI Pipeline runs automatically</div>
+          <ul>
+            <li><strong>OmniOCR:</strong> Extracts "Ramesh Gupta, 58/M, MI, PCI, Rs 3,52,000" from bill</li>
+            <li><strong>DocComplete:</strong> Classifies 3 docs &rarr; pre_auth_form &#10003;, hospital_bill &#10003;, id_proof &#10003;</li>
+            <li><strong>PolicyBrain:</strong> Checks coverage &rarr; "Cardiac procedure COVERED under Star Health"</li>
+            <li><strong>FraudShield:</strong> Runs 10 rules &rarr; Risk score: 12/100 (LOW)</li>
+            <li><strong>Summary:</strong> AI generates plain-English claim summary</li>
+            <li><strong>Auto-assign:</strong> Assigned to least-busy processor</li>
+            <li><strong>SLA timer:</strong> 1-hour countdown starts (IRDAI pre-auth mandate)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number blue">7</div>
+      <div class="step-content">
+        <h3>Track on My Submissions</h3>
+        <p>Navigate to <strong>My Submissions</strong> to see real-time status updates via Socket.io.</p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+          <span class="result-tag info">intake</span>
+          <span style="color:var(--text-muted);">&rarr;</span>
+          <span class="result-tag review">ai_processing</span>
+          <span style="color:var(--text-muted);">&rarr;</span>
+          <span class="result-tag approve">ready_for_review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOW 3: FINAL CLAIM ==================== -->
+  <div class="flow-section" id="flow3">
+    <div class="flow-header violet">
+      <h2>Flow 3: Submit Final Claim (Kavita Rao &mdash; Knee Replacement)</h2>
+      <p class="subtitle">Final claim with discharge summary. AI detects sub-limit applies (knee replacement capped at Rs 2,50,000).</p>
+      <div class="login-info">
+        <span class="label">Login as:</span>
+        <span class="cred">intake1@claimflow.ai</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number violet">1</div>
+      <div class="step-content">
+        <h3>Select Insurer</h3>
+        <div class="input-box">
+          <div class="input-label select">&#9660; Select</div>
+          <code>HDFC ERGO General Insurance</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number violet">2</div>
+      <div class="step-content">
+        <h3>Search Hospital</h3>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type</div>
+          <code>Fortis</code>
+          <div class="input-label select" style="margin-top:8px">&#9660; Select</div>
+          <code>Fortis Memorial Research Institute, Gurugram</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number violet">3</div>
+      <div class="step-content">
+        <h3>Claim Type</h3>
+        <div class="input-box">
+          <div class="input-label click">&#9679; Radio</div>
+          <code>Final Claim (no prior pre-auth)</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number violet">4</div>
+      <div class="step-content">
+        <h3>Upload documents (4 files)</h3>
+        <div class="input-box">
+          <div class="input-label upload">&#128206; Upload files</div>
+          <div style="margin-top:6px;">
+            <span class="file-tag">claim_form_kavita_final.pdf</span>
+            <span class="file-tag">fortis_hospital_bill_orthopedic.pdf</span>
+            <span class="file-tag">fortis_discharge_summary_orthopedic.pdf</span>
+            <span class="file-tag">aadhaar_kavita_rao.pdf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number violet">5</div>
+      <div class="step-content">
+        <h3>Submit to Pipeline</h3>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>"Submit to Pipeline"</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; AI Pipeline — Key findings</div>
+          <ul>
+            <li><strong>OmniOCR:</strong> Extracts "Kavita Rao, 62/F, OA Knee, TKR, Rs 5,48,000"</li>
+            <li><strong>DocComplete:</strong> All 4 docs classified &#10003; &mdash; may flag missing investigation report</li>
+            <li><strong>PolicyBrain:</strong> "PARTIAL COVERAGE &mdash; Knee replacement sub-limit Rs 3,00,000 applies. Co-pay 15% (age 62). Implant cost partially covered."</li>
+            <li><strong>FraudShield:</strong> Checks billing vs Fortis average &mdash; may flag amount anomaly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOW 4: PROCESSOR REVIEW ==================== -->
+  <div class="flow-section" id="flow4">
+    <div class="flow-header emerald">
+      <h2>Flow 4: Processor Reviews Claim</h2>
+      <p class="subtitle">Claims processor sees full AI analysis and makes the final decision. The most AI-heavy screen in the app.</p>
+      <div class="login-info">
+        <span class="label">Login as:</span>
+        <span class="cred">proc1@claimflow.ai</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number emerald">1</div>
+      <div class="step-content">
+        <h3>Open Pre-Auth Queue</h3>
+        <p>Ramesh Gupta's cardiac claim appears with a live SLA countdown timer.</p>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>Sidebar > "Pre-Auth Queue" > Click Ramesh Gupta's claim row</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number emerald">2</div>
+      <div class="step-content">
+        <h3>View Claim Review Page</h3>
+        <p>This is the centerpiece screen. Everything the AI found is displayed here:</p>
+        <div class="review-mockup">
+          <div class="review-banner approve">&#10003; APPROVE Rs 3,52,000 &mdash; Coverage confirmed. No fraud indicators. All documents present.</div>
+          <div class="review-tabs">
+            <span class="active">OmniOCR</span>
+            <span>PolicyBrain</span>
+            <span>FraudShield</span>
+            <span>Settlement</span>
+            <span>Summary</span>
+          </div>
+          <div class="review-body">
+            <strong>Extracted Data:</strong> Ramesh Gupta, 58/M | Diagnosis: Acute MI (I21.9) | Procedure: PCI + 2 DES<br>
+            <strong>Hospital:</strong> Apollo Chennai | <strong>Amount:</strong> Rs 3,52,000 | <strong>SLA:</strong> 42 min remaining<br><br>
+            <strong>Documents:</strong> &#10003; pre_auth_form &nbsp; &#10003; hospital_bill &nbsp; &#10003; id_proof<br>
+            <strong>Fraud Score:</strong> 12/100 (LOW) &nbsp; <strong>Coverage:</strong> COVERED &nbsp; <strong>Completeness:</strong> 100%
+          </div>
+          <div class="review-actions">
+            <span class="btn green">&#10003; Approve</span>
+            <span class="btn blue">&#9998; Adjust</span>
+            <span class="btn red">&#10007; Reject</span>
+            <span class="btn yellow">? Query</span>
+            <span class="btn orange">&#9650; Escalate</span>
+          </div>
+        </div>
+        <p style="margin-top:10px; font-size:0.82rem; color:var(--text-muted);">No user input needed to view &mdash; all AI results load automatically.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number emerald">3</div>
+      <div class="step-content">
+        <h3>Take action: Approve</h3>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>"Approve" button</code>
+          <div class="input-label type" style="margin-top:8px">&#9998; Enter amount</div>
+          <code>352000</code>
+          <div class="input-label type" style="margin-top:8px">&#9998; Comment (optional)</div>
+          <code>All documents verified. Coverage confirmed per AI analysis.</code>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Confirm Approval"</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number emerald">4</div>
+      <div class="step-content">
+        <h3>Optional: Use AI Assistant</h3>
+        <p>Click the floating chat button (bottom-right) to ask policy questions.</p>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>Floating AI Assistant button (bottom-right corner)</code>
+          <div class="input-label type" style="margin-top:8px">&#9998; Ask a question</div>
+          <code>What is the room rent limit for 10 lakh sum insured under Star Health?</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; AI responds with policy context</div>
+          <ul>
+            <li>"Under Star Health Comprehensive with SI of Rs 10,00,000: Room rent limit is 1% of SI = Rs 10,000/day. ICU limit is 2% = Rs 20,000/day."</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOW 5: QUERY CYCLE ==================== -->
+  <div class="flow-section" id="flow5">
+    <div class="flow-header amber">
+      <h2>Flow 5: Query &amp; Response Cycle</h2>
+      <p class="subtitle">Processor raises a query for missing documents. Intake operator responds with additional files.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number amber">1</div>
+      <div class="step-content">
+        <h3>Processor raises query</h3>
+        <p><strong>Login:</strong> <code>proc1@claimflow.ai</code> &rarr; Open Kavita Rao's claim &rarr; Click "Query"</p>
+        <div class="input-box">
+          <div class="input-label select">&#9660; Select query type</div>
+          <code>Missing Document</code>
+          <div class="input-label type" style="margin-top:8px">&#9998; Type message</div>
+          <code>Please upload pre-operative X-ray and MRI knee report for verification.</code>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Send Query"</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; System action</div>
+          <ul>
+            <li>Claim status &rarr; query_raised</li>
+            <li>Socket.io notifies intake operator in real-time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number amber">2</div>
+      <div class="step-content">
+        <h3>Intake operator responds</h3>
+        <p><strong>Login:</strong> <code>intake1@claimflow.ai</code> &rarr; Go to <strong>Queries</strong> page</p>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type reply</div>
+          <code>Attaching the investigation reports as requested.</code>
+          <div class="input-label upload" style="margin-top:8px">&#128206; Attach files</div>
+          <div style="margin-top:4px;">
+            <span class="file-tag">investigation_report_kavita_knee.pdf</span>
+          </div>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Submit Reply"</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; System action</div>
+          <ul>
+            <li>New documents added to claim</li>
+            <li>AI may re-run pipeline on new documents</li>
+            <li>Claim status &rarr; ready_for_review</li>
+            <li>Processor notified via Socket.io</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number amber">3</div>
+      <div class="step-content">
+        <h3>Processor reviews again</h3>
+        <p>Processor opens the claim again, now sees the new investigation reports in the document panel with fresh AI classifications.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOW 6: MANAGER ==================== -->
+  <div class="flow-section" id="flow6">
+    <div class="flow-header orange">
+      <h2>Flow 6: Manager Operations</h2>
+      <p class="subtitle">Full operational oversight &mdash; dashboards, overrides, reassignment, AI reports.</p>
+      <div class="login-info">
+        <span class="label">Login as:</span>
+        <span class="cred">manager@claimflow.ai</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number orange">1</div>
+      <div class="step-content">
+        <h3>Dashboard (no input needed)</h3>
+        <p>Live KPIs, charts, pipeline funnel &mdash; all update in real-time via Socket.io. Just observe.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number orange">2</div>
+      <div class="step-content">
+        <h3>Natural Language Search</h3>
+        <p>In <strong>All Claims</strong>, use the search bar to query in plain English.</p>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Type in search bar</div>
+          <code>Show me all fraud-flagged claims from Fortis above 5 lakhs</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; AI converts to MongoDB query</div>
+          <ul>
+            <li>{"tags": "fraud_flagged", "financialInfo.claimedAmount": {"$gte": 500000}}</li>
+            <li>Results displayed in the familiar claims table</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number orange">3</div>
+      <div class="step-content">
+        <h3>Handle escalation / Override</h3>
+        <p>Go to <strong>Escalations</strong>. Click an escalated claim. Click <strong>Override</strong>.</p>
+        <div class="input-box">
+          <div class="input-label select">&#9660; Select action</div>
+          <code>Approve (Override)</code>
+          <div class="input-label type" style="margin-top:8px">&#9998; Enter amount</div>
+          <code>320000</code>
+          <div class="input-label type" style="margin-top:8px">&#9998; Reason</div>
+          <code>Verified with hospital billing department. Amount justified for emergency cardiac intervention.</code>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Confirm Override"</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number orange">4</div>
+      <div class="step-content">
+        <h3>Reassign a claim</h3>
+        <p>Go to <strong>Processor Workload</strong> or <strong>All Claims</strong>.</p>
+        <div class="input-box">
+          <div class="input-label click">&#9654; Click</div>
+          <code>Select claim > "Reassign" button</code>
+          <div class="input-label select" style="margin-top:8px">&#9660; Select processor</div>
+          <code>Deepa Nair (proc2@claimflow.ai)</code>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Confirm Reassign"</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number orange">5</div>
+      <div class="step-content">
+        <h3>Generate AI Report</h3>
+        <p>Go to <strong>Reports</strong>.</p>
+        <div class="input-box">
+          <div class="input-label select">&#9660; Select insurer</div>
+          <code>Star Health and Allied Insurance</code>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Generate AI Report" button</code>
+        </div>
+        <div class="ai-box">
+          <div class="ai-label">&#9889; AI generates narrative report</div>
+          <ul>
+            <li>Groq writes a professional multi-paragraph report</li>
+            <li>Covers: claims volume, approval rates, TAT, fraud stats</li>
+            <li>Specific to the selected insurer's data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number orange">6</div>
+      <div class="step-content">
+        <h3>Create new user</h3>
+        <p>Go to <strong>Users</strong> &rarr; Click <strong>"Add User"</strong>.</p>
+        <div class="input-box">
+          <div class="input-label type">&#9998; Fill form</div>
+          <code>Name: Amit Kumar | Email: amit@claimflow.ai | Password: ClaimFlow@2026 | Role: tpa_processor</code>
+          <div class="input-label click" style="margin-top:8px">&#9654; Click</div>
+          <code>"Create User"</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DOCUMENT MAP ==================== -->
+  <div class="flow-section" id="docs">
+    <div class="flow-header rose">
+      <h2>Document Map</h2>
+      <p class="subtitle">All 16 sample documents and exactly where each one is used.</p>
+    </div>
+
+    <h3 style="margin-bottom:12px; color:var(--teal);">Insurer Onboarding</h3>
+    <table class="doc-table">
+      <thead><tr><th>File</th><th>Type</th><th>Used At</th><th>Flow</th></tr></thead>
+      <tbody>
+        <tr><td class="fname">star_health_comprehensive_policy.pdf</td><td>Policy PDF (10 pages)</td><td>Onboarding chat &mdash; Step 5</td><td>Flow 1</td></tr>
+        <tr><td class="fname">hdfc_ergo_optima_secure_policy.pdf</td><td>Policy PDF (10 pages)</td><td>Onboarding chat &mdash; Step 5</td><td>Flow 1 (alt)</td></tr>
+        <tr><td class="fname">members_star_health.csv</td><td>CSV (10 members)</td><td>Onboarding chat &mdash; Step 9</td><td>Flow 1</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin: 24px 0 12px; color:var(--blue);">Pre-Auth Claim (Ramesh Gupta &mdash; Cardiac)</h3>
+    <table class="doc-table">
+      <thead><tr><th>File</th><th>Type</th><th>Used At</th><th>Flow</th></tr></thead>
+      <tbody>
+        <tr><td class="fname">preauth_form_ramesh_cardiac.pdf</td><td>Pre-Auth Form</td><td>Intake Submit &mdash; Step 5</td><td>Flow 2</td></tr>
+        <tr><td class="fname">apollo_hospital_bill_cardiac.pdf</td><td>Hospital Bill (Rs 3,52,000)</td><td>Intake Submit &mdash; Step 5</td><td>Flow 2</td></tr>
+        <tr><td class="fname">aadhaar_ramesh_gupta.pdf</td><td>Aadhaar ID Proof</td><td>Intake Submit &mdash; Step 5</td><td>Flow 2</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin: 24px 0 12px; color:var(--violet);">Final Claim (Kavita Rao &mdash; Knee Replacement)</h3>
+    <table class="doc-table">
+      <thead><tr><th>File</th><th>Type</th><th>Used At</th><th>Flow</th></tr></thead>
+      <tbody>
+        <tr><td class="fname">claim_form_kavita_final.pdf</td><td>Claim Form</td><td>Intake Submit &mdash; Step 4</td><td>Flow 3</td></tr>
+        <tr><td class="fname">fortis_hospital_bill_orthopedic.pdf</td><td>Hospital Bill (Rs 5,48,000)</td><td>Intake Submit &mdash; Step 4</td><td>Flow 3</td></tr>
+        <tr><td class="fname">fortis_discharge_summary_orthopedic.pdf</td><td>Discharge Summary</td><td>Intake Submit &mdash; Step 4</td><td>Flow 3</td></tr>
+        <tr><td class="fname">aadhaar_kavita_rao.pdf</td><td>Aadhaar ID Proof</td><td>Intake Submit &mdash; Step 4</td><td>Flow 3</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin: 24px 0 12px; color:var(--amber);">Query Response Documents</h3>
+    <table class="doc-table">
+      <thead><tr><th>File</th><th>Type</th><th>Used At</th><th>Flow</th></tr></thead>
+      <tbody>
+        <tr><td class="fname">investigation_report_ramesh_cardiac.pdf</td><td>Lab/ECG/Echo (3 pages)</td><td>Intake Queries &mdash; Reply attachment</td><td>Flow 5</td></tr>
+        <tr><td class="fname">investigation_report_kavita_knee.pdf</td><td>X-Ray/MRI Knee (2 pages)</td><td>Intake Queries &mdash; Reply attachment</td><td>Flow 5</td></tr>
+        <tr><td class="fname">prescription_ramesh_cardiac.pdf</td><td>Discharge Prescription</td><td>Intake Queries &mdash; Reply attachment</td><td>Flow 5</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin: 24px 0 12px; color:var(--text-muted);">Alternate Flows</h3>
+    <table class="doc-table">
+      <thead><tr><th>File</th><th>Type</th><th>Used At</th><th>Flow</th></tr></thead>
+      <tbody>
+        <tr><td class="fname">preauth_form_kavita_knee.pdf</td><td>Pre-Auth Form</td><td>Alt: Kavita as pre-auth instead of final</td><td>Flow 2 variant</td></tr>
+        <tr><td class="fname">claim_form_ramesh_final.pdf</td><td>Claim Form</td><td>Alt: Ramesh as final claim</td><td>Flow 3 variant</td></tr>
+        <tr><td class="fname">apollo_discharge_summary_cardiac.pdf</td><td>Discharge Summary</td><td>Alt: Ramesh final claim (needs DS)</td><td>Flow 3 variant</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <span>ClaimFlow AI</span> &mdash; Demo Flow Guide &mdash; Team Heisenbug
+</footer>
+
+<script>
+function showFlow(id) {
+  document.querySelectorAll('.flow-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.flow-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.flow-nav').offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

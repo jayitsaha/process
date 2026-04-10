@@ -1,0 +1,11 @@
+Name,DOB,Gender,PolicyNumber,SumInsured,Relationship,Phone,Email,Address,PlanName,PreExistingConditions
+Ramesh Gupta,15/06/1968,male,SH/COM/2025/0001,1000000,self,9841234567,ramesh.gupta@gmail.com,42 T. Nagar Pondy Bazaar Chennai 600017,Star Comprehensive,Type 2 Diabetes|Hypertension
+Sunita Gupta,22/03/1972,female,SH/COM/2025/0001,1000000,spouse,9841234568,sunita.gupta@gmail.com,42 T. Nagar Pondy Bazaar Chennai 600017,Star Comprehensive,
+Karthik Subramanian,10/09/1985,male,SH/COM/2025/0002,500000,self,9876543210,karthik.sub@yahoo.com,15 Besant Nagar Chennai 600090,Star Comprehensive,
+Fatima Begum,05/01/1955,female,SH/COM/2025/0003,1500000,self,9445678901,fatima.b@gmail.com,23 Royapettah Chennai 600014,Star Comprehensive,Asthma|Arthritis
+Arun Joshi,18/11/1978,male,SH/COM/2025/0004,2500000,self,9876012345,arun.joshi@outlook.com,8 Anna Nagar Chennai 600040,Star Comprehensive,
+Lakshmi Iyer,30/04/1960,female,SH/COM/2025/0005,1000000,self,9443216789,lakshmi.i@gmail.com,56 Mylapore Chennai 600004,Star Comprehensive,Hypothyroidism
+Deepak Verma,25/07/1990,male,SH/COM/2025/0006,300000,self,9841098765,deepak.v@gmail.com,12 Adyar Chennai 600020,Star Comprehensive,
+Pooja Sharma,12/12/1988,female,SH/COM/2025/0006,300000,spouse,9841098766,pooja.s@gmail.com,12 Adyar Chennai 600020,Star Comprehensive,
+Ravi Krishnan,03/08/1965,male,SH/COM/2025/0007,1000000,self,9445501234,ravi.k@hotmail.com,78 Velachery Chennai 600042,Star Comprehensive,CAD|Type 2 Diabetes
+Meera Krishnan,17/02/1968,female,SH/COM/2025/0007,1000000,spouse,9445501235,meera.k@hotmail.com,78 Velachery Chennai 600042,Star Comprehensive,

@@ -1,0 +1,13 @@
+{
+  "INTAKE": "intake",
+  "AI_PROCESSING": "ai_processing",
+  "PENDING_DOCS": "pending_docs",
+  "READY_FOR_REVIEW": "ready_for_review",
+  "IN_REVIEW": "in_review",
+  "QUERY_RAISED": "query_raised",
+  "APPROVED": "approved",
+  "REJECTED": "rejected",
+  "ESCALATED": "escalated",
+  "PRE_AUTH_APPROVED": "pre_auth_approved",
+  "SETTLED": "settled"
+}
